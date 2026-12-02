@@ -1,0 +1,19 @@
+{
+  "task": "extract_decisions",
+  "requestKey": "a7a0e78ae9969bc4aca222d17b596e5b6c5ad216deb30460e6d5d07c4b502341",
+  "promptVersion": "extract_decisions@1",
+  "model": "fixture-model-1",
+  "note": "WP3 synthetic test fixture: the hesitant thread (helpers.ts hesitantThread) read as unresolved.",
+  "output": {
+    "candidates": [
+      {
+        "proposal_msg_id": "m1",
+        "summary": "Add isVerified (boolean) to the account response.",
+        "status": "unresolved",
+        "agreement_msg_ids": [],
+        "change_msg_ids": [],
+        "mentioned_identifiers": ["isVerified", "GET /accounts/{id}"]
+      }
+    ]
+  }
+}

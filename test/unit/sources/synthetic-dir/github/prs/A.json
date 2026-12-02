@@ -1,0 +1,23 @@
+{
+  "number": 5,
+  "key": "A",
+  "title": "Change x",
+  "body": "No links.",
+  "author": "tester-two",
+  "state": "open",
+  "baseRef": "main",
+  "headSha": "5555555555555555555555555555555555555555",
+  "createdOffsetMinutes": -300,
+  "updatedOffsetMinutes": -200,
+  "files": [
+    {
+      "path": "web/x.ts",
+      "status": "modified",
+      "previousPath": null,
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -1,1 +1,1 @@\n-export const x = 1;\n+export const x = 2;"
+    }
+  ],
+  "headFiles": [{ "path": "web/x.ts", "blobSha": "25dfdc46133e4073574d6ebe13299938993db76a" }]
+}

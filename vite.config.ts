@@ -1,7 +1,9 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
+// The SPA build. The server serves dist/client from the same origin as the API (design §3).
 export default defineConfig({
+  root: 'client',
   plugins: [react()],
-  server: { proxy: { '/api': 'http://127.0.0.1:3001' } },
-})
+  build: { outDir: '../dist/client', emptyOutDir: true },
+});

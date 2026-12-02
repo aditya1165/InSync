@@ -1,11 +1,16 @@
 node_modules/
 dist/
-*.tsbuildinfo
-.DS_Store
+coverage/
+playwright-report/
+test-results/
+*.db
+*.db-wal
+*.db-shm
 .env
 .env.*
 !.env.example
-dist-server/
+.DS_Store
 
-# Private simulator journals, locks, and local review metadata
-.demo/
+# Course materials (instructor lectures, assignment briefs): kept locally, never published
+Knowledge/
+Requirements/

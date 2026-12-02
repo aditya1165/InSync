@@ -1,0 +1,10 @@
+{
+  "task": "extract_decisions",
+  "output": {
+    "candidates": []
+  },
+  "requestKey": "9713bdc54f85dbe9670867d8beb78323ad0d8acf5faa828ac3079714c2988ee9",
+  "promptVersion": "extract_decisions@1",
+  "model": "fixture-model-1",
+  "note": "T4b: S-4 noise: no decision (only a scan reads it; a catch-up's prefilter never sends it, §14.11)"
+}

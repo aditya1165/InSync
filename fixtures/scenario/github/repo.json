@@ -1,0 +1,64 @@
+{
+  "owner": "caac-fixture",
+  "name": "caac-demo-target",
+  "defaultBranch": "main",
+  "headSha": "ea291bbd83fe26bfc9c98bdfd2c6f5bc79224739",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "blobSha": "0d73026e8f51f267dce449248433f4ac96f3be9c"
+    },
+    {
+      "path": "README.md",
+      "blobSha": "da194439288edf7c27d210fdf0d2e30d885e94f5"
+    },
+    {
+      "path": "backend/openapi.yaml",
+      "blobSha": "b47235413dc87a9d09db00500b044fd10d3d0032"
+    },
+    {
+      "path": "backend/src/export/ordersCsv.ts",
+      "blobSha": "94c8bba2b286eca000aee3e76e5ece7476d5065a"
+    },
+    {
+      "path": "backend/src/routes/notifications.ts",
+      "blobSha": "f781355248d460cc4151954737c3af4172617035"
+    },
+    {
+      "path": "backend/src/routes/orders.ts",
+      "blobSha": "0e8a7189e9926844704c7799bad7a60f144a3dd4"
+    },
+    {
+      "path": "backend/src/routes/users.ts",
+      "blobSha": "b66a9b3d6d34a3cc6eb5ebe9cbc5309b7a30d5e9"
+    },
+    {
+      "path": "backend/src/serializers/userSerializer.ts",
+      "blobSha": "f566bf50bbd6deb81e7acf5b40cd7cabc6d324e3"
+    },
+    {
+      "path": "frontend/src/components/NotificationPreferences.tsx",
+      "blobSha": "cd0359c204782ed0558503c9903857995e96e739"
+    },
+    {
+      "path": "frontend/src/components/OrderHistory.tsx",
+      "blobSha": "fb05f683cfe59659a618d16cdf6b0b113f7b7c25"
+    },
+    {
+      "path": "frontend/src/components/ProfileSettings.tsx",
+      "blobSha": "22c4ab4145c729f92d96039aec4f21495b48f4dc"
+    },
+    {
+      "path": "frontend/src/hooks/useNotificationPreferences.ts",
+      "blobSha": "9429ae12b88baf3c048b03babf24631e8d28f39c"
+    },
+    {
+      "path": "frontend/src/hooks/useOrders.ts",
+      "blobSha": "2e01e344a4aa5c79c6fec27370049a722ebab8fd"
+    },
+    {
+      "path": "frontend/src/hooks/useUserProfile.ts",
+      "blobSha": "87429c5b855122beec5895195e31d8f676046f5d"
+    }
+  ]
+}

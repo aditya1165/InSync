@@ -1,0 +1,20 @@
+{
+  "key": "T2",
+  "channelId": "C0FXBACKAPI",
+  "messages": [
+    {
+      "id": { "offsetMinutes": -5760, "seq": 0 },
+      "user": "UFX0PRIYA1",
+      "text": "Consider adding `email_verified` (boolean) to the `GET /users/{id}` profile response, so the profile page can show a verification badge.",
+      "editedAtOffsetMinutes": null,
+      "reactions": []
+    },
+    {
+      "id": { "offsetMinutes": -5700, "seq": 0 },
+      "user": "UFX0SAM001",
+      "text": "Maybe, but I'd rather wait until we know where verification status will live. Let's revisit after the auth refactor.",
+      "editedAtOffsetMinutes": null,
+      "reactions": []
+    }
+  ]
+}

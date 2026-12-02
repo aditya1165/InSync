@@ -1,0 +1,16 @@
+{
+  "task": "explain_impact",
+  "output": {
+    "explanation": "This change adds `email_verified` to the `GET /users/{id}` response. ProfileSettings doesn't read the new field; reading it would let the page show a verification badge.",
+    "next_actions": [
+      "review_pr"
+    ],
+    "cited_ids": [
+      "e1"
+    ]
+  },
+  "requestKey": "b73a0cfb5f30e1ce071e57f4ee20f9f50bd46e45381a08eaab0745e4fac408a2",
+  "promptVersion": "explain_impact@1",
+  "model": "fixture-model-1",
+  "note": "B × profile-settings: S-2: an additive field the component doesn't read"
+}

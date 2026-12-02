@@ -1,0 +1,28 @@
+{
+  "number": 7,
+  "key": "C",
+  "title": "Change notification preferences API",
+  "body": "Moves notification preferences to a channels object, see {{slack-permalink:C0FXPRODINT:-7300:0}}.",
+  "author": "priya-caac-fixture",
+  "state": "open",
+  "baseRef": "main",
+  "headSha": "82bc6ad7a567db49a628e8c97efc1d65d074673b",
+  "createdOffsetMinutes": -6900,
+  "updatedOffsetMinutes": -6880,
+  "files": [
+    {
+      "path": "backend/openapi.yaml",
+      "status": "modified",
+      "previousPath": null,
+      "additions": 7,
+      "deletions": 2,
+      "patch": "@@ -44,5 +44,10 @@\n     NotificationPreferences:\n       type: object\n       properties:\n-        email_opt_in:\n-          type: boolean\n+        channels:\n+          type: object\n+          properties:\n+            email:\n+              type: boolean\n+            push:\n+              type: boolean"
+    }
+  ],
+  "headFiles": [
+    {
+      "path": "backend/openapi.yaml",
+      "blobSha": "d29f78f064486e8d7a534bc1310dca2781738124"
+    }
+  ]
+}

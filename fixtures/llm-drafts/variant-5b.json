@@ -1,0 +1,18 @@
+{
+  "variant": "5b",
+  "extract_decisions": [],
+  "explain_impact": [],
+  "judge_link": [
+    {
+      "thread": "T5",
+      "pr": "G",
+      "note": "planted error 5b (D11): the pair is judged as implemented, though PR-G changes how the CSV export shows dates, not what the API returns",
+      "agreement": "implements",
+      "rationale": "The PR formats order timestamps, which the decision about created_at in list endpoints covers.",
+      "evidence_ids": [
+        "<msg:T5#0>",
+        "<msg:T5#1>"
+      ]
+    }
+  ]
+}

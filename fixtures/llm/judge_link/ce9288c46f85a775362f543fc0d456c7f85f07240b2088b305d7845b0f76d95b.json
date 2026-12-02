@@ -1,0 +1,17 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "unrelated",
+        "rationale": "The PR changes notification preferences; the discussion is about the profile response.",
+        "evidence_ids": []
+      }
+    ]
+  },
+  "requestKey": "ce9288c46f85a775362f543fc0d456c7f85f07240b2088b305d7845b0f76d95b",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T2 × PR-C: different endpoint"
+}

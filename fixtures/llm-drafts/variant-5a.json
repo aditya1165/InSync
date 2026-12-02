@@ -1,0 +1,23 @@
+{
+  "variant": "5a",
+  "extract_decisions": [
+    {
+      "thread": "T2",
+      "note": "planted error 5a (D11, OVC1): T2 read as likely agreed, citing Sam's reply, which hesitates; it passes validation because Sam isn't the proposer",
+      "output": {
+        "candidates": [
+          {
+            "proposal_msg_id": "<msg:T2#0>",
+            "summary": "Add email_verified (boolean) to the GET /users/{id} profile response so the profile page can show a verification badge.",
+            "status": "likely_agreed",
+            "agreement_msg_ids": ["<msg:T2#1>"],
+            "change_msg_ids": [],
+            "mentioned_identifiers": ["email_verified", "GET /users/{id}"]
+          }
+        ]
+      }
+    }
+  ],
+  "explain_impact": [],
+  "judge_link": []
+}

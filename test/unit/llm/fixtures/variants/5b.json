@@ -1,0 +1,22 @@
+{
+  "variant": "5b",
+  "overrides": [
+    {
+      "task": "judge_link",
+      "requestKey": "b154eb52d042ee12abe8e5c71f5e5a02df1da989c4775c00b42369112311c07a",
+      "promptVersion": "judge_link@1",
+      "model": "fixture-model-1",
+      "note": "WP3 synthetic planted 5b: the wrong pair judged as implemented.",
+      "output": {
+        "judgments": [
+          {
+            "decision_id": "d1",
+            "agreement": "implements",
+            "rationale": "The pull request formats createdAt as the decision asks.",
+            "evidence_ids": ["d1-m1", "d1-m2"]
+          }
+        ]
+      }
+    }
+  ]
+}

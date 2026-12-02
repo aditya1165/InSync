@@ -1,0 +1,5 @@
+{
+  "key": "S2",
+  "channelId": "C0TCLOSED",
+  "messages": [{ "id": { "offsetMinutes": -90, "seq": 0 }, "user": "U0TUSER03", "text": "Elsewhere.", "editedAtOffsetMinutes": null, "reactions": [] }]
+}

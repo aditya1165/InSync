@@ -1,0 +1,19 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "unrelated",
+        "rationale": "The PR formats timestamps in the admin export; the decision sets the created_at format of API list responses.",
+        "evidence_ids": [
+          "d1-m1"
+        ]
+      }
+    ]
+  },
+  "requestKey": "79c4840180b8f7328603f85bb758686106ef868814ff181e80f850c742264da5",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T5 × PR-G: S-5b default: the PR formats timestamps in the admin export; the decision sets the API's created_at format, so no link is shown"
+}

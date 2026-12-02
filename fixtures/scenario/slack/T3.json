@@ -1,0 +1,13 @@
+{
+  "key": "T3",
+  "channelId": "C0FXPRODINT",
+  "messages": [
+    {
+      "id": { "offsetMinutes": -7300, "seq": 0 },
+      "user": "UFX0PRIYA1",
+      "text": "Notification preferences: we're replacing `email_opt_in` with a `channels` object (`email`, `push`) in `GET /notifications/preferences`.",
+      "editedAtOffsetMinutes": null,
+      "reactions": []
+    }
+  ]
+}

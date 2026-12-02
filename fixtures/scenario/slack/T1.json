@@ -1,0 +1,20 @@
+{
+  "key": "T1",
+  "channelId": "C0FXBACKAPI",
+  "messages": [
+    {
+      "id": { "offsetMinutes": -8640, "seq": 0 },
+      "user": "UFX0PRIYA1",
+      "text": "Proposal: in `GET /users/{id}`, replace `user_name` with `display_name` in the profile response. `user_name` is the login handle and we keep showing it as the person's name. Plan: rename it in the serializer and `openapi.yaml` in one PR this week, no alias.",
+      "editedAtOffsetMinutes": null,
+      "reactions": [{ "name": "white_check_mark", "users": ["UFX0SAM001"] }]
+    },
+    {
+      "id": { "offsetMinutes": -8595, "seq": 0 },
+      "user": "UFX0SAM001",
+      "text": "Agreed. Ship the contract and the serializer change together so the frontend can switch in one go.",
+      "editedAtOffsetMinutes": null,
+      "reactions": []
+    }
+  ]
+}

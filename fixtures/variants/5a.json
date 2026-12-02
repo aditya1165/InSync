@@ -1,0 +1,29 @@
+{
+  "variant": "5a",
+  "overrides": [
+    {
+      "task": "extract_decisions",
+      "output": {
+        "candidates": [
+          {
+            "proposal_msg_id": "m1",
+            "summary": "Add email_verified (boolean) to the GET /users/{id} profile response so the profile page can show a verification badge.",
+            "status": "likely_agreed",
+            "agreement_msg_ids": [
+              "m2"
+            ],
+            "change_msg_ids": [],
+            "mentioned_identifiers": [
+              "email_verified",
+              "GET /users/{id}"
+            ]
+          }
+        ]
+      },
+      "requestKey": "b0556df4738214334d0d6575f004db7cd0770527bdedc91841bfafb700be8f90",
+      "promptVersion": "extract_decisions@1",
+      "model": "fixture-model-1",
+      "note": "variant 5a: T2: planted error 5a (D11, OVC1): T2 read as likely agreed, citing Sam's reply, which hesitates; it passes validation because Sam isn't the proposer"
+    }
+  ]
+}

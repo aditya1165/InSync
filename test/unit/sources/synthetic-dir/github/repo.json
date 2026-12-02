@@ -1,0 +1,10 @@
+{
+  "owner": "test-owner",
+  "name": "test-repo",
+  "defaultBranch": "main",
+  "headSha": "0000000000000000000000000000000000000000",
+  "files": [
+    { "path": "web/lib/y.ts", "blobSha": "73ea5dd551a7832d2244c856921c748c3044ec37" },
+    { "path": "web/x.ts", "blobSha": "ad1d380d6cc4dfe69119852d461b7ccd89a19228" }
+  ]
+}

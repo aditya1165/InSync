@@ -1,0 +1,17 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "unrelated",
+        "rationale": "The PR changes notification preferences; the decision is about created_at in list endpoints.",
+        "evidence_ids": []
+      }
+    ]
+  },
+  "requestKey": "8b40fb40980a81a885496d2d19b357d670b800be915e07ab45310985f1264386",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T5 × PR-C: different endpoint"
+}

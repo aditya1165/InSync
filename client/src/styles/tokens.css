@@ -1,0 +1,146 @@
+/* Design tokens. UI re-skin (docs/plans/ui-reskin-option1.md, amendments UI-R1…R4 to design §13.2): the
+   Template_past_project look in a Light (default) and a Dark theme. Every text colour is at least 4.5:1
+   on every surface it sits on, in both themes (tokens.test). Status colours always pair with an icon and
+   text. Keep the hex values in sync with the table in the plan. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --page: #F3F7FB;
+  --bg: #FFFFFF;
+  --surface: #F3F8FB;
+  --selected: #E7F4FB;
+  --sidebar: #FFFFFF;
+  --topbar: rgba(255, 255, 255, 0.88);
+  --code-bg: #F8FBFD;
+  --border: #D8E5EE;
+  --border-strong: #C3D5E2;
+
+  /* Text */
+  --title: #152F45;
+  --text: #243D52;
+  --text-muted: #4F677B;
+  --text-faint: #566D80;
+
+  /* Accent */
+  --accent: #0A6F96;
+  --accent-tint: #E7F4FB;
+  --accent-line: rgba(10, 111, 150, 0.3);
+  --on-accent: #FFFFFF;
+  --accent-fill: #0A6F96;
+  --accent-glow: 0 3px 9px rgba(8, 125, 167, 0.18);
+
+  /* Status colours: always paired with an icon and text, never colour alone */
+  --ok: #087C55;
+  --warn: #995500;
+  --danger: #B91C1C;
+  --ok-tint: #E3F5EC;
+  --warn-tint: #FCF3DF;
+  --danger-tint: #FCEBED;
+  --ok-line: rgba(8, 124, 85, 0.32);
+  --warn-line: rgba(153, 85, 0, 0.32);
+  --danger-line: rgba(185, 28, 28, 0.3);
+
+  /* Source colours (icon tiles only) */
+  --slack: #A72E6B;
+  --slack-tint: #FCEAF3;
+  --slack-line: rgba(167, 46, 107, 0.28);
+
+  /* Diff rows, with +/− markers and a coloured left edge */
+  --diff-add: #E3F2EC;
+  --diff-remove: #F9E9EA;
+  --diff-add-mark: #087C55;
+  --diff-remove-mark: #B91C1C;
+  --highlight: #FFF4D5;
+  --highlight-mark: #B88A1D;
+
+  /* Boxes */
+  --notice-bg: #FCF3DF;
+  --notice-border: #E7CFA0;
+  --info-bg: #E7F4FB;
+  --info-border: #B9D9EA;
+
+  /* Type (IBM Plex kept, UI-R3) */
+  --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-size-body: 16px;
+  --line-height-body: 1.5;
+  --font-size-small: 14px;
+  --font-size-code: 14px;
+  --font-size-h2: 20px;
+  --font-size-h1: 36px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radius, borders, shadows (shadows only through these tokens) */
+  --radius-control: 9px;
+  --radius-card: 14px;
+  --border-width: 1px;
+  --shadow-card: 0 8px 24px rgba(32, 65, 92, 0.08);
+  --shadow-soft: 0 4px 14px rgba(32, 65, 92, 0.06);
+  --shadow-popover: 0 10px 28px rgba(32, 65, 92, 0.16);
+  --glow-soft: none;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #05080F;
+  --bg: #0A1122;
+  --surface: #0D162A;
+  --selected: #11203D;
+  --sidebar: #080E1B;
+  --topbar: rgba(8, 14, 27, 0.85);
+  --code-bg: #05080E;
+  --border: #1A2947;
+  --border-strong: #23375B;
+
+  --title: #F8FAFC;
+  --text: #E2E8F0;
+  --text-muted: #94A3B8;
+  --text-faint: #8796AE;
+
+  --accent: #00F2FE;
+  --accent-tint: #11203D;
+  --accent-line: rgba(0, 242, 254, 0.3);
+  --on-accent: #050A14;
+  --accent-fill: linear-gradient(135deg, #0284C7, #00F2FE);
+  --accent-glow: 0 0 18px rgba(0, 242, 254, 0.3);
+
+  --ok: #34D399;
+  --warn: #FBBF24;
+  --danger: #F87171;
+  --ok-tint: #0D281E;
+  --warn-tint: #2A1F0A;
+  --danger-tint: #2A1215;
+  --ok-line: rgba(52, 211, 153, 0.3);
+  --warn-line: rgba(251, 191, 36, 0.3);
+  --danger-line: rgba(248, 113, 113, 0.3);
+
+  --slack: #F472B6;
+  --slack-tint: #2B1122;
+  --slack-line: rgba(244, 114, 182, 0.28);
+
+  --diff-add: #07221F;
+  --diff-remove: #261016;
+  --diff-add-mark: #34D399;
+  --diff-remove-mark: #F87171;
+  --highlight: #252011;
+  --highlight-mark: #FBBF24;
+
+  --notice-bg: #2A1F0A;
+  --notice-border: #5A3D13;
+  --info-bg: #11203D;
+  --info-border: #23375B;
+
+  --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 242, 254, 0.04);
+  --shadow-soft: 0 8px 22px -8px rgba(0, 0, 0, 0.55);
+  --shadow-popover: 0 14px 34px -8px rgba(0, 0, 0, 0.7), 0 0 18px rgba(0, 242, 254, 0.08);
+  --glow-soft: 0 0 12px rgba(0, 242, 254, 0.18);
+}

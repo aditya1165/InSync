@@ -1,0 +1,25 @@
+{
+  "variant": "5b",
+  "overrides": [
+    {
+      "task": "judge_link",
+      "output": {
+        "judgments": [
+          {
+            "decision_id": "d1",
+            "agreement": "implements",
+            "rationale": "The PR formats order timestamps, which the decision about created_at in list endpoints covers.",
+            "evidence_ids": [
+              "d1-m1",
+              "d1-m2"
+            ]
+          }
+        ]
+      },
+      "requestKey": "79c4840180b8f7328603f85bb758686106ef868814ff181e80f850c742264da5",
+      "promptVersion": "judge_link@1",
+      "model": "fixture-model-1",
+      "note": "variant 5b: T5 × PR-G: planted error 5b (D11): the pair is judged as implemented, though PR-G changes how the CSV export shows dates, not what the API returns"
+    }
+  ]
+}

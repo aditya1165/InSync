@@ -1,0 +1,17 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "unrelated",
+        "rationale": "The PR formats order dates in an export; the decision is about renaming user_name.",
+        "evidence_ids": []
+      }
+    ]
+  },
+  "requestKey": "9f07632ce6c813abd210f3cc9f79b7441c07790104e4c4d54efafbb3b03d7287",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T1 × PR-G: different topic"
+}

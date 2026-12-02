@@ -1,0 +1,12 @@
+{
+  "rulesVersion": "r1",
+  "link": { "timingWindowDays": 7 },
+  "citations": { "excerptContextLines": 10 },
+  "llmOutput": {
+    "extractDecisionsSummaryChars": 160,
+    "explainImpactChars": 400,
+    "explainImpactSentences": 3,
+    "judgeLinkRationaleChars": 200,
+    "judgeLinkMaxDecisions": 8
+  }
+}

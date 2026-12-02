@@ -1,0 +1,92 @@
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -21,6 +21,7 @@
+ FROM runtime AS e6-probe
+ COPY shared ./shared
+ COPY server/http/session.ts ./server/http/session.ts
++COPY server/http/limiter.ts ./server/http/limiter.ts
+ COPY server/store/volume.ts ./server/store/volume.ts
+ COPY scripts/e6-host-probe.ts ./scripts/e6-host-probe.ts
+ CMD ["node", "scripts/e6-host-probe.ts"]
+--- a/scripts/e6-host-probe.ts
++++ b/scripts/e6-host-probe.ts
+@@ -1,11 +1,23 @@
+ import Fastify from 'fastify';
+ import cookie from '@fastify/cookie';
+ import Database from 'better-sqlite3';
++import { isIP, SocketAddress } from 'node:net';
+ import { z } from 'zod';
++import { createAttemptLimiter } from '../server/http/limiter.ts';
+ import { readSession, secretsEqual, writeSession } from '../server/http/session.ts';
+ import { assertVolumeMarker, databaseOnVolume } from '../server/store/volume.ts';
+ 
+ const login = z.object({ code: z.string().min(1).max(200) });
++
++function edgeClientIp(value: string | undefined): string | null {
++  if (value === undefined || value.includes('%')) return null;
++  const family = isIP(value);
++  if (family === 4) return value;
++  if (family !== 6) return null;
++  const canonical = new SocketAddress({ address: value, family: 'ipv6' }).address;
++  return canonical.startsWith('::ffff:') ? canonical.slice(7) : canonical;
++}
++
+ const page = `<!doctype html>
+ <meta charset="utf-8">
+ <title>CAAC host probe</title>
+@@ -37,17 +49,24 @@
+ setInterval(refresh, 400);
+ </script>`;
+ 
+-export function createHostProbe(options: { dataDir: string; code: string; secret: string; trustedProxies?: string[] }) {
++export function createHostProbe(options: { dataDir: string; code: string; secret: string; trustedProxies?: string[]; publicOrigin?: string }) {
++  const publicUrl = options.publicOrigin === undefined ? null : new URL(options.publicOrigin);
++  if (publicUrl && (publicUrl.protocol !== "https:" || publicUrl.origin !== options.publicOrigin)) {
++    throw new Error("PROBE_PUBLIC_ORIGIN must be a canonical HTTPS origin.");
++  }
+   assertVolumeMarker(options.dataDir);
+   const db = new Database(databaseOnVolume(options.dataDir, options.dataDir + '/probe.sqlite'));
+   db.exec('CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY CHECK (id = 1), count INTEGER NOT NULL); INSERT OR IGNORE INTO counter VALUES (1, 0);');
+   const count = db.prepare('SELECT count FROM counter WHERE id = 1').pluck();
+   const increment = db.prepare('UPDATE counter SET count = count + 1 WHERE id = 1');
+-  const app = Fastify({ trustProxy: options.trustedProxies ?? false, bodyLimit: 1024 });
++  const app = Fastify({ trustProxy: publicUrl ? false : options.trustedProxies ?? false, bodyLimit: 1024 });
++  const edgeAttempts = createAttemptLimiter({ now: () => new Date().toISOString() }, { perIp: 4, global: 24 });
+   app.register(cookie, { secret: options.secret });
+   app.addHook('onRequest', async (request, reply) => {
+     reply.header('Cache-Control', 'no-store').header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+-    if (request.method === 'POST' && request.headers.origin !== request.protocol + '://' + request.headers.host) {
++    const expectedOrigin = publicUrl?.origin ?? (request.protocol + "://" + request.headers.host);
++    const expectedHost = publicUrl === null || request.headers.host === publicUrl.host;
++    if (request.method === "POST" && (!expectedHost || request.headers.origin !== expectedOrigin)) {
+       return reply.code(403).send({ error: 'Origin must match' });
+     }
+     if (request.url !== '/' && request.url !== '/login' && readSession(request)?.admin !== true) {
+@@ -67,6 +86,15 @@
+     increment.run();
+     return { count: count.get() };
+   });
++  if (publicUrl) {
++    // Isolate the rate-limit experiment from the sign-in and polling samples.
++    app.post('/rate-check', (request, reply) => {
++      const address = edgeClientIp(request.headers['x-real-ip']);
++      if (address === null) return reply.code(403).send({ error: 'A valid edge client address is required' });
++      if (!edgeAttempts.admit(address)) return reply.code(429).send({ error: 'Rate limit reached' });
++      return reply.code(204).send();
++    });
++  }
+   app.addHook('onClose', async () => db.close());
+   return app;
+ }
+@@ -75,8 +103,9 @@
+   const code = process.env['PROBE_ACCESS_CODE'];
+   const secret = process.env['SESSION_SECRET'];
+   if (!code || !secret || Buffer.byteLength(secret) < 32 || code === secret) throw new Error('Set distinct PROBE_ACCESS_CODE and SESSION_SECRET values, with at least 32 bytes for the signing secret.');
+-  const trustedProxies = process.env['TRUSTED_PROXIES']?.split(',').map((peer) => peer.trim()).filter(Boolean) ?? [];
+-  const app = createHostProbe({ dataDir: process.env['DATA_DIR'] ?? '/data', code, secret, trustedProxies });
++  const publicOrigin = process.env['PROBE_PUBLIC_ORIGIN'];
++  if (!publicOrigin) throw new Error('Set PROBE_PUBLIC_ORIGIN to the public HTTPS origin.');
++  const app = createHostProbe({ dataDir: process.env['DATA_DIR'] ?? '/data', code, secret, publicOrigin });
+   await app.listen({ host: '0.0.0.0', port: Number(process.env['PORT'] ?? '8080') });
+   for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => void app.close());
+ }

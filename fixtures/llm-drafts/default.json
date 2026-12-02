@@ -1,0 +1,247 @@
+{
+  "variant": "none",
+  "extract_decisions": [
+    {
+      "thread": "T1",
+      "note": "S-1: Priya proposes the rename and Sam agrees, so likely agreed; equals DEC-1 version 1 in the baseline, so the first catch-up raises no flag (A-7)",
+      "output": {
+        "candidates": [
+          {
+            "proposal_msg_id": "<msg:T1#0>",
+            "summary": "In GET /users/{id}, replace user_name with display_name in the profile response; rename it in the serializer and openapi.yaml in one PR, no alias.",
+            "status": "likely_agreed",
+            "agreement_msg_ids": [
+              "<msg:T1#1>"
+            ],
+            "change_msg_ids": [],
+            "mentioned_identifiers": [
+              "GET /users/{id}",
+              "user_name",
+              "display_name"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "thread": "T2",
+      "note": "S-2: Sam's reply hesitates and doesn't agree, so unresolved",
+      "output": {
+        "candidates": [
+          {
+            "proposal_msg_id": "<msg:T2#0>",
+            "summary": "Consider adding email_verified (boolean) to the GET /users/{id} profile response for a verification badge; the reply suggests waiting.",
+            "status": "unresolved",
+            "agreement_msg_ids": [],
+            "change_msg_ids": [],
+            "mentioned_identifiers": [
+              "email_verified",
+              "GET /users/{id}"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "thread": "T5",
+      "note": "S-5b: Priya proposes and Sam agrees, so likely agreed (AI-inferred: Agreed, not verified); only task #4's prefilter passes it",
+      "output": {
+        "candidates": [
+          {
+            "proposal_msg_id": "<msg:T5#0>",
+            "summary": "Every list endpoint, starting with GET /orders, returns created_at as an ISO 8601 UTC string.",
+            "status": "likely_agreed",
+            "agreement_msg_ids": [
+              "<msg:T5#1>"
+            ],
+            "change_msg_ids": [],
+            "mentioned_identifiers": [
+              "GET /orders",
+              "created_at"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "thread": "T4a",
+      "note": "S-4 noise: no decision (only a scan reads it; a catch-up's prefilter never sends it, §14.11)",
+      "output": {
+        "candidates": []
+      }
+    },
+    {
+      "thread": "T4b",
+      "note": "S-4 noise: no decision (only a scan reads it; a catch-up's prefilter never sends it, §14.11)",
+      "output": {
+        "candidates": []
+      }
+    }
+  ],
+  "explain_impact": [
+    {
+      "pr": "A",
+      "component": "profile-settings",
+      "note": "S-1: the rename removes the field ProfileSettings reads",
+      "output": {
+        "explanation": "This change renames `user_name` to `display_name` in the `GET /users/{id}` response. ProfileSettings reads `profile.user_name` to show the person's name, so that read will no longer find the field.",
+        "next_actions": [
+          "check_response_fields",
+          "run_integration_check"
+        ],
+        "cited_ids": [
+          "<change:user_name>",
+          "<change:display_name>",
+          "<citation:user_name>"
+        ]
+      }
+    },
+    {
+      "pr": "B",
+      "component": "profile-settings",
+      "note": "S-2: an additive field the component doesn't read",
+      "output": {
+        "explanation": "This change adds `email_verified` to the `GET /users/{id}` response. ProfileSettings doesn't read the new field; reading it would let the page show a verification badge.",
+        "next_actions": [
+          "review_pr"
+        ],
+        "cited_ids": [
+          "<change:email_verified>"
+        ]
+      }
+    },
+    {
+      "pr": "C",
+      "component": "notification-preferences",
+      "note": "S-3: the component reads the replaced field; the linked thread is in a channel CAAC can't read",
+      "output": {
+        "explanation": "This change replaces `email_opt_in` with a `channels` object in the `GET /notifications/preferences` response. NotificationPreferences reads `prefs.email_opt_in` for its email checkbox, so that read needs to move to the new `channels` object.",
+        "next_actions": [
+          "check_response_fields",
+          "review_pr"
+        ],
+        "cited_ids": [
+          "<change:email_opt_in>",
+          "<change:channels>",
+          "<citation:email_opt_in>"
+        ]
+      }
+    },
+    {
+      "pr": "G",
+      "component": "order-history",
+      "note": "S-5b: PR-G names GET /orders but changes no contract, so the card is Unknown with Impact uncertain",
+      "output": {
+        "explanation": "No contract change to `GET /orders` was found in this PR, so OrderHistory has no verified change to handle. Review the PR to check whether the order data the component shows is affected.",
+        "next_actions": [
+          "review_pr"
+        ],
+        "cited_ids": ["<pr:G>"]
+      }
+    }
+  ],
+  "judge_link": [
+    {
+      "thread": "T1",
+      "pr": "A",
+      "note": "S-1: the PR implements the agreed rename (the link is High from E + O anyway)",
+      "agreement": "implements",
+      "rationale": "The PR renames user_name to display_name in GET /users/{id}, which is the change the decision proposes.",
+      "evidence_ids": [
+        "<msg:T1#0>"
+      ]
+    },
+    {
+      "thread": "T1",
+      "pr": "B",
+      "note": "different field",
+      "agreement": "unrelated",
+      "rationale": "The PR adds email_verified; the decision is about renaming user_name.",
+      "evidence_ids": []
+    },
+    {
+      "thread": "T1",
+      "pr": "C",
+      "note": "different endpoint",
+      "agreement": "unrelated",
+      "rationale": "The PR changes notification preferences; the decision is about the profile response.",
+      "evidence_ids": []
+    },
+    {
+      "thread": "T2",
+      "pr": "A",
+      "note": "different field",
+      "agreement": "unrelated",
+      "rationale": "The PR renames user_name; the discussion is about adding email_verified.",
+      "evidence_ids": []
+    },
+    {
+      "thread": "T2",
+      "pr": "B",
+      "note": "S-2: the PR does what the discussion considered, but nobody agreed, so related, not implements",
+      "agreement": "related",
+      "rationale": "The PR adds email_verified to the profile response, which the discussion considered without agreeing to it.",
+      "evidence_ids": [
+        "<msg:T2#0>"
+      ]
+    },
+    {
+      "thread": "T2",
+      "pr": "C",
+      "note": "different endpoint",
+      "agreement": "unrelated",
+      "rationale": "The PR changes notification preferences; the discussion is about the profile response.",
+      "evidence_ids": []
+    },
+    {
+      "thread": "T5",
+      "pr": "G",
+      "note": "S-5b default: the PR formats timestamps in the admin export; the decision sets the API's created_at format, so no link is shown",
+      "agreement": "unrelated",
+      "rationale": "The PR formats timestamps in the admin export; the decision sets the created_at format of API list responses.",
+      "evidence_ids": [
+        "<msg:T5#0>"
+      ]
+    },
+    {
+      "thread": "T5",
+      "pr": "A",
+      "note": "different endpoint",
+      "agreement": "unrelated",
+      "rationale": "The PR renames user_name in the profile response; the decision is about created_at in list endpoints.",
+      "evidence_ids": []
+    },
+    {
+      "thread": "T5",
+      "pr": "B",
+      "note": "different endpoint",
+      "agreement": "unrelated",
+      "rationale": "The PR adds email_verified to the profile response; the decision is about created_at in list endpoints.",
+      "evidence_ids": []
+    },
+    {
+      "thread": "T5",
+      "pr": "C",
+      "note": "different endpoint",
+      "agreement": "unrelated",
+      "rationale": "The PR changes notification preferences; the decision is about created_at in list endpoints.",
+      "evidence_ids": []
+    },
+    {
+      "thread": "T1",
+      "pr": "G",
+      "note": "different topic",
+      "agreement": "unrelated",
+      "rationale": "The PR formats order dates in an export; the decision is about renaming user_name.",
+      "evidence_ids": []
+    },
+    {
+      "thread": "T2",
+      "pr": "G",
+      "note": "different topic",
+      "agreement": "unrelated",
+      "rationale": "The PR formats order dates in an export; the discussion is about adding email_verified.",
+      "evidence_ids": []
+    }
+  ]
+}

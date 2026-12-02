@@ -1,0 +1,8 @@
+{
+  "key": "S1",
+  "channelId": "C0TALPHA1",
+  "messages": [
+    { "id": { "offsetMinutes": -120, "seq": 0 }, "user": "U0TUSER01", "text": "A root.", "editedAtOffsetMinutes": null, "reactions": [{ "name": "eyes", "users": ["U0TUSER02"] }] },
+    { "id": { "offsetMinutes": -60, "seq": 1 }, "user": "U0TUSER02", "text": "A reply.", "editedAtOffsetMinutes": -30, "reactions": [] }
+  ]
+}

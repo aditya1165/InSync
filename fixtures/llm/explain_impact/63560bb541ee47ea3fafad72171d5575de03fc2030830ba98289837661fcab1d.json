@@ -1,0 +1,18 @@
+{
+  "task": "explain_impact",
+  "output": {
+    "explanation": "This change renames `user_name` to `display_name` in the `GET /users/{id}` response. ProfileSettings reads `profile.user_name` to show the person's name, so that read will no longer find the field.",
+    "next_actions": [
+      "check_response_fields",
+      "run_integration_check"
+    ],
+    "cited_ids": [
+      "e1",
+      "c1"
+    ]
+  },
+  "requestKey": "63560bb541ee47ea3fafad72171d5575de03fc2030830ba98289837661fcab1d",
+  "promptVersion": "explain_impact@1",
+  "model": "fixture-model-1",
+  "note": "A × profile-settings: S-1: the rename removes the field ProfileSettings reads"
+}

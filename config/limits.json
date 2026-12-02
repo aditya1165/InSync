@@ -1,0 +1,21 @@
+{
+  "window": { "defaultDays": 14, "lookbackDays": 30 },
+  "slack": { "historyPageSize": 200, "pageCapPerRun": 10, "sliceHours": 24, "knownThreadBudget": 10 },
+  "github": { "pageSize": 100 },
+  "links": { "knownRelevantPrCap": 20, "judgingCapPerRun": 8 },
+  "evidence": { "ttlMinutes": 15 },
+  "concurrency": { "llm": 4, "github": 10, "slack": 5 },
+  "spend": { "dailyCapUsd": 2 },
+  "llm": {
+    "model": { "fixture": "fixture-model-1", "live": "gpt-5-nano" },
+    "liveReasoningEffort": "low",
+    "maxInputTokens": 8000,
+    "maxOutputTokens": { "extract_decisions": 400, "explain_impact": 300, "judge_link": 800, "extract_changes": 400 },
+    "liveMaxOutputTokens": { "extract_decisions": 900, "explain_impact": 800, "judge_link": 800, "extract_changes": 400 },
+    "pricePerMillionTokens": { "input": 0.4, "output": 1.6 },
+    "livePricePerMillionTokens": { "input": 0.05, "output": 0.4 }
+  },
+  "access": { "globalAttemptsPerMinute": 120, "perIpAttemptsPerMinute": 60 },
+  "runs": { "retainFinishedMinutes": 60 },
+  "fixture": { "latencyMs": { "llm": 700, "github": 120, "slack": 120 } }
+}
