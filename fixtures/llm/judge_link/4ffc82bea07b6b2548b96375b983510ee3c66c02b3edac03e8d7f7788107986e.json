@@ -1,0 +1,19 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "implements",
+        "rationale": "The PR renames user_name to display_name in GET /users/{id}, which is the change the decision proposes.",
+        "evidence_ids": [
+          "d1-m1"
+        ]
+      }
+    ]
+  },
+  "requestKey": "4ffc82bea07b6b2548b96375b983510ee3c66c02b3edac03e8d7f7788107986e",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T1 × PR-A: S-1: the PR implements the agreed rename (the link is High from E + O anyway)"
+}

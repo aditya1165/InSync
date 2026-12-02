@@ -1,0 +1,24 @@
+{
+  "task": "extract_decisions",
+  "output": {
+    "candidates": [
+      {
+        "proposal_msg_id": "m1",
+        "summary": "Every list endpoint, starting with GET /orders, returns created_at as an ISO 8601 UTC string.",
+        "status": "likely_agreed",
+        "agreement_msg_ids": [
+          "m2"
+        ],
+        "change_msg_ids": [],
+        "mentioned_identifiers": [
+          "GET /orders",
+          "created_at"
+        ]
+      }
+    ]
+  },
+  "requestKey": "148ecce2e993815634933707e7dd54c455630b0c4a0f16cf265a0809f4e1e780",
+  "promptVersion": "extract_decisions@1",
+  "model": "fixture-model-1",
+  "note": "T5: S-5b: Priya proposes and Sam agrees, so likely agreed (AI-inferred: Agreed, not verified); only task #4's prefilter passes it"
+}

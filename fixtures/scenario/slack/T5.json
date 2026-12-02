@@ -1,0 +1,20 @@
+{
+  "key": "T5",
+  "channelId": "C0FXBACKAPI",
+  "messages": [
+    {
+      "id": { "offsetMinutes": -2800, "seq": 0 },
+      "user": "UFX0PRIYA1",
+      "text": "Decision: every list endpoint, starting with `GET /orders`, returns `created_at` as an ISO 8601 UTC string, for example `2026-11-20T14:05:00Z`.",
+      "editedAtOffsetMinutes": null,
+      "reactions": []
+    },
+    {
+      "id": { "offsetMinutes": -2770, "seq": 0 },
+      "user": "UFX0SAM001",
+      "text": "+1, agreed.",
+      "editedAtOffsetMinutes": null,
+      "reactions": []
+    }
+  ]
+}

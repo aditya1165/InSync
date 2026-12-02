@@ -1,0 +1,7 @@
+{
+  "channels": [
+    { "id": "C0FXBACKAPI", "name": "backend-api" },
+    { "id": "C0FXFRONTND", "name": "frontend" },
+    { "id": "C0FXPRODINT", "name": "product-internal" }
+  ]
+}

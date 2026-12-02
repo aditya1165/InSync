@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: Demo API
+  version: 1.0.0
+paths:
+  /users/{id}:
+    get:
+      operationId: getUserProfile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The user's profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+  /notifications/preferences:
+    get:
+      operationId: getNotificationPreferences
+      responses:
+        "200":
+          description: The user's notification preferences
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationPreferences"
+components:
+  schemas:
+    UserProfile:
+      type: object
+      required: [id, display_name, avatar_url]
+      properties:
+        id:
+          type: string
+        display_name:
+          type: string
+        avatar_url:
+          type: string
+    NotificationPreferences:
+      type: object
+      properties:
+        email_opt_in:
+          type: boolean

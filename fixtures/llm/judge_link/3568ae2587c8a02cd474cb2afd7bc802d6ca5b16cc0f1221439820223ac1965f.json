@@ -1,0 +1,19 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "related",
+        "rationale": "The PR adds email_verified to the profile response, which the discussion considered without agreeing to it.",
+        "evidence_ids": [
+          "d1-m1"
+        ]
+      }
+    ]
+  },
+  "requestKey": "3568ae2587c8a02cd474cb2afd7bc802d6ca5b16cc0f1221439820223ac1965f",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T2 × PR-B: S-2: the PR does what the discussion considered, but nobody agreed, so related, not implements"
+}

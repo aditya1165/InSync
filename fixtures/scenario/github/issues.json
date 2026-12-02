@@ -1,0 +1,40 @@
+{
+  "issues": [
+    {
+      "number": 1,
+      "title": "Build profile settings component",
+      "body": "Show the person's name and avatar on the profile settings page.",
+      "assignees": [
+        "alex-caac-fixture"
+      ],
+      "state": "open"
+    },
+    {
+      "number": 2,
+      "title": "Build notification preferences component",
+      "body": "Let people choose whether they get email updates.",
+      "assignees": [
+        "alex-caac-fixture"
+      ],
+      "state": "open"
+    },
+    {
+      "number": 3,
+      "title": "Tidy the user serializer",
+      "body": "Group the field mappings and add tests.",
+      "assignees": [
+        "priya-caac-fixture"
+      ],
+      "state": "open"
+    },
+    {
+      "number": 4,
+      "title": "Build order history component",
+      "body": "Show the person's past orders and the date each was placed.",
+      "assignees": [
+        "alex-caac-fixture"
+      ],
+      "state": "open"
+    }
+  ]
+}

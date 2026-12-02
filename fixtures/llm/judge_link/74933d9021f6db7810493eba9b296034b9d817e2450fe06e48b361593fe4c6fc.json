@@ -1,0 +1,17 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "unrelated",
+        "rationale": "The PR adds email_verified to the profile response; the decision is about created_at in list endpoints.",
+        "evidence_ids": []
+      }
+    ]
+  },
+  "requestKey": "74933d9021f6db7810493eba9b296034b9d817e2450fe06e48b361593fe4c6fc",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T5 × PR-B: different endpoint"
+}

@@ -1,0 +1,17 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "unrelated",
+        "rationale": "The PR formats order dates in an export; the discussion is about adding email_verified.",
+        "evidence_ids": []
+      }
+    ]
+  },
+  "requestKey": "08b6c92de2f61e016bc4bb449fad1f55e82ea6a8782898d4ca4cd27ebbc44aa1",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T2 × PR-G: different topic"
+}

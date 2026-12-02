@@ -1,0 +1,20 @@
+{
+  "key": "T4b",
+  "channelId": "C0FXFRONTND",
+  "messages": [
+    {
+      "id": { "offsetMinutes": -1440, "seq": 0 },
+      "user": "UFX0ALEX01",
+      "text": "Does anyone have the link to the new icon set?",
+      "editedAtOffsetMinutes": null,
+      "reactions": []
+    },
+    {
+      "id": { "offsetMinutes": -1425, "seq": 0 },
+      "user": "UFX0PRIYA1",
+      "text": "It's pinned in the channel details.",
+      "editedAtOffsetMinutes": null,
+      "reactions": []
+    }
+  ]
+}

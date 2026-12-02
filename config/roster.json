@@ -1,0 +1,20 @@
+{
+  "personas": [
+    { "id": "alex", "displayName": "Alex", "role": "Frontend developer" },
+    { "id": "priya", "displayName": "Priya", "role": "Backend lead" },
+    { "id": "sam", "displayName": "Sam", "role": "Backend developer" }
+  ],
+  "studyPersonaId": "alex",
+  "identities": {
+    "fixture": {
+      "alex": { "slackUserId": "UFX0ALEX01", "githubLogin": "alex-caac-fixture" },
+      "priya": { "slackUserId": "UFX0PRIYA1", "githubLogin": "priya-caac-fixture" },
+      "sam": { "slackUserId": "UFX0SAM001", "githubLogin": "sam-caac-fixture" }
+    },
+    "live": {
+      "alex": { "slackUserId": "U0CFZPZCM44", "githubLogin": "karthikeyan120602" },
+      "priya": { "slackUserId": "U0CNASVF9SM", "githubLogin": "KarthikeyanK1206" },
+      "sam": { "slackUserId": "U0CN8QCUZL2", "githubLogin": "Karthik1206zjds" }
+    }
+  }
+}

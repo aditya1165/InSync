@@ -1,0 +1,28 @@
+{
+  "number": 8,
+  "key": "D",
+  "title": "Fix typos in README",
+  "body": "Fixes two typos in the README.",
+  "author": "sam-caac-fixture",
+  "state": "merged",
+  "baseRef": "main",
+  "headSha": "dabdf861ab25c77f8107f9ccd49e2fbeaf1d9c7f",
+  "createdOffsetMinutes": -4320,
+  "updatedOffsetMinutes": -4200,
+  "files": [
+    {
+      "path": "README.md",
+      "status": "modified",
+      "previousPath": null,
+      "additions": 2,
+      "deletions": 2,
+      "patch": "@@ -2,7 +2,7 @@\n \n A small demo service for the CAAC study: a user profile API, notification preferences and an orders export.\n \n-## Runing locally\n+## Running locally\n \n 1. Install dependencies with `npm install`.\n 2. Start the backend with `npm run dev`.\n@@ -10,4 +10,4 @@\n \n ## Contributing\n \n-Open a pull request against `main`. Keep changes small and describ them in the PR body.\n+Open a pull request against `main`. Keep changes small and describe them in the PR body."
+    }
+  ],
+  "headFiles": [
+    {
+      "path": "README.md",
+      "blobSha": "da194439288edf7c27d210fdf0d2e30d885e94f5"
+    }
+  ]
+}

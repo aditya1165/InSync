@@ -1,0 +1,28 @@
+{
+  "number": 11,
+  "key": "G",
+  "title": "Format order timestamps in the admin export",
+  "body": "Shows order dates in the admin's local time in the CSV export, using the same rows as GET /orders.",
+  "author": "priya-caac-fixture",
+  "state": "open",
+  "baseRef": "main",
+  "headSha": "791faeb4e382be8ac2c42cbf47d5c89c0e150d0a",
+  "createdOffsetMinutes": -2600,
+  "updatedOffsetMinutes": -2550,
+  "files": [
+    {
+      "path": "backend/src/export/ordersCsv.ts",
+      "status": "modified",
+      "previousPath": null,
+      "additions": 4,
+      "deletions": 1,
+      "patch": "@@ -1,10 +1,13 @@\n import type { Order } from \"../routes/orders\";\n import { orderTotal } from \"../routes/orders\";\n \n+// Same rows as the GET /orders list endpoint; dates are shown in the admin's local time.\n+const formatLocal = (iso: string) => new Date(iso).toLocaleString();\n+\n export function ordersToCsv(orders: Order[]): string {\n   const header = \"id,total,created_at\";\n   const rows = orders.map((order) =>\n-    [order.id, orderTotal(order).toFixed(2), order.created_at].join(\",\"),\n+    [order.id, orderTotal(order).toFixed(2), formatLocal(order.created_at)].join(\",\"),\n   );\n   return [header, ...rows].join(\"\\n\");\n }"
+    }
+  ],
+  "headFiles": [
+    {
+      "path": "backend/src/export/ordersCsv.ts",
+      "blobSha": "1c9719ee7ab197c1072ceb50408e4aa24d6bb742"
+    }
+  ]
+}

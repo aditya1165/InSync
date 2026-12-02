@@ -1,0 +1,16 @@
+{
+  "task": "explain_impact",
+  "output": {
+    "explanation": "No contract change to `GET /orders` was found in this PR, so OrderHistory has no verified change to handle. Review the PR to check whether the order data the component shows is affected.",
+    "next_actions": [
+      "review_pr"
+    ],
+    "cited_ids": [
+      "pr-11"
+    ]
+  },
+  "requestKey": "454aba5f43cb08899f9850e1318e06893427f079a9ec70e295cee54862f68122",
+  "promptVersion": "explain_impact@1",
+  "model": "fixture-model-1",
+  "note": "G × order-history: S-5b: PR-G names GET /orders but changes no contract, so the card is Unknown with Impact uncertain"
+}

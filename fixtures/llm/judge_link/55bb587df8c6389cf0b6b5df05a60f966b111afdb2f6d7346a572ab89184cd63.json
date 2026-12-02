@@ -1,0 +1,17 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "unrelated",
+        "rationale": "The PR renames user_name in the profile response; the decision is about created_at in list endpoints.",
+        "evidence_ids": []
+      }
+    ]
+  },
+  "requestKey": "55bb587df8c6389cf0b6b5df05a60f966b111afdb2f6d7346a572ab89184cd63",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T5 × PR-A: different endpoint"
+}

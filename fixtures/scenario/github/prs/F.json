@@ -1,0 +1,28 @@
+{
+  "number": 10,
+  "key": "F",
+  "title": "Refactor order totals calculation",
+  "body": "Computes order totals in cents to avoid rounding drift. No API change.",
+  "author": "sam-caac-fixture",
+  "state": "merged",
+  "baseRef": "main",
+  "headSha": "959a8e7922cc3ba197fa192bf5bd1d5f5cfe4212",
+  "createdOffsetMinutes": -3000,
+  "updatedOffsetMinutes": -2950,
+  "files": [
+    {
+      "path": "backend/src/routes/orders.ts",
+      "status": "modified",
+      "previousPath": null,
+      "additions": 2,
+      "deletions": 5,
+      "patch": "@@ -30,9 +30,6 @@\n }\n \n export function orderTotal(order: Order): number {\n-  let total = 0;\n-  for (const line of order.lines) {\n-    total += line.quantity * line.unitPrice;\n-  }\n-  return Math.round(total * 100) / 100;\n+  const cents = order.lines.reduce((sum, line) => sum + line.quantity * Math.round(line.unitPrice * 100), 0);\n+  return cents / 100;\n }"
+    }
+  ],
+  "headFiles": [
+    {
+      "path": "backend/src/routes/orders.ts",
+      "blobSha": "0e8a7189e9926844704c7799bad7a60f144a3dd4"
+    }
+  ]
+}

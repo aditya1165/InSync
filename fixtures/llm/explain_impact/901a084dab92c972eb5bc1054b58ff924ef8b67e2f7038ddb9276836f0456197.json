@@ -1,0 +1,18 @@
+{
+  "task": "explain_impact",
+  "output": {
+    "explanation": "This change replaces `email_opt_in` with a `channels` object in the `GET /notifications/preferences` response. NotificationPreferences reads `prefs.email_opt_in` for its email checkbox, so that read needs to move to the new `channels` object.",
+    "next_actions": [
+      "check_response_fields",
+      "review_pr"
+    ],
+    "cited_ids": [
+      "e1",
+      "c1"
+    ]
+  },
+  "requestKey": "901a084dab92c972eb5bc1054b58ff924ef8b67e2f7038ddb9276836f0456197",
+  "promptVersion": "explain_impact@1",
+  "model": "fixture-model-1",
+  "note": "C × notification-preferences: S-3: the component reads the replaced field; the linked thread is in a channel CAAC can't read"
+}

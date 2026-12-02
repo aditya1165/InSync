@@ -1,0 +1,34 @@
+{
+  "fixture": {
+    "slack": {
+      "workspaceDomain": "caac-fixture.slack.com",
+      "channels": [
+        { "id": "C0FXBACKAPI", "name": "backend-api", "whitelisted": true },
+        { "id": "C0FXFRONTND", "name": "frontend", "whitelisted": true },
+        { "id": "C0FXPRODINT", "name": "product-internal", "whitelisted": false }
+      ]
+    },
+    "github": {
+      "owner": "caac-fixture",
+      "repo": "caac-demo-target",
+      "defaultBranch": "main",
+      "contractPath": "backend/openapi.yaml"
+    }
+  },
+  "live": {
+    "slack": {
+      "workspaceDomain": "acme-sh03873.slack.com",
+      "channels": [
+        { "id": "C0CNQETUDPS", "name": "backend-api", "whitelisted": true },
+        { "id": "C0CMENK62T1", "name": "frontend", "whitelisted": true },
+        { "id": "C0CMZR1QMEY", "name": "product-internal", "whitelisted": false }
+      ]
+    },
+    "github": {
+      "owner": "KarthikeyanK1206",
+      "repo": "Insync-demo-target",
+      "defaultBranch": "main",
+      "contractPath": "backend/openapi.yaml"
+    }
+  }
+}

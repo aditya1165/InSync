@@ -1,0 +1,25 @@
+{
+  "task": "extract_decisions",
+  "output": {
+    "candidates": [
+      {
+        "proposal_msg_id": "m1",
+        "summary": "In GET /users/{id}, replace user_name with display_name in the profile response; rename it in the serializer and openapi.yaml in one PR, no alias.",
+        "status": "likely_agreed",
+        "agreement_msg_ids": [
+          "m2"
+        ],
+        "change_msg_ids": [],
+        "mentioned_identifiers": [
+          "GET /users/{id}",
+          "user_name",
+          "display_name"
+        ]
+      }
+    ]
+  },
+  "requestKey": "4370f102d38d92bbf9194c5aa630042b6edb2e3dbb5ec4be64fefcf2a4bba0b3",
+  "promptVersion": "extract_decisions@1",
+  "model": "fixture-model-1",
+  "note": "T1: S-1: Priya proposes the rename and Sam agrees, so likely agreed; equals DEC-1 version 1 in the baseline, so the first catch-up raises no flag (A-7)"
+}

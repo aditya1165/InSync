@@ -1,0 +1,11 @@
+title = "CAAC secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Deterministic SHA-256 request keys in approved offline LLM fixtures"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(test/unit/llm/)?fixtures/(llm/[^/]+/[0-9a-f]{64}\.json|variants/5[ab]\.json)$''']
+regexes = ['''^\s*"requestKey"\s*:\s*"[0-9a-f]{64}",?\s*$''']

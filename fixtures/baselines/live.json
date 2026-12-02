@@ -1,0 +1,113 @@
+{
+  "mode": "live",
+  "components": [
+    {
+      "id": "profile-settings",
+      "name": "ProfileSettings",
+      "paths": [
+        "frontend/src/components/ProfileSettings.tsx"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "pathTemplate": "/users/{id}",
+          "responseIdentifiers": [
+            "profile",
+            "useUserProfile"
+          ]
+        }
+      ],
+      "mappingVersion": 1,
+      "verified": {
+        "by": "priya",
+        "atOffsetMinutes": 0
+      }
+    },
+    {
+      "id": "notification-preferences",
+      "name": "NotificationPreferences",
+      "paths": [
+        "frontend/src/components/NotificationPreferences.tsx"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "pathTemplate": "/notifications/preferences",
+          "responseIdentifiers": [
+            "prefs",
+            "useNotificationPreferences"
+          ]
+        }
+      ],
+      "mappingVersion": 1,
+      "verified": null
+    }
+  ],
+  "taskComponents": [
+    {
+      "taskId": 1,
+      "componentId": "profile-settings"
+    },
+    {
+      "taskId": 2,
+      "componentId": "notification-preferences"
+    }
+  ],
+  "observations": [
+    {
+      "kind": "slack_thread",
+      "channelId": "C0CNQETUDPS",
+      "root": "1796100465.528079",
+      "key": "T1",
+      "fingerprint": "4465b673f21ae10b16b1073683b2c11852387e8e90c3be6c396bf793fcd6438a",
+      "messageDigests": [
+        {
+          "message": "1796100465.528079",
+          "digest": "5e17c77d3643c39258f27cb0c766adc1c6a9a6411c78c5e2e0a3a73427b3cc2a"
+        },
+        {
+          "message": "1796100491.833589",
+          "digest": "706366e37463177405cc57b9c4ab99feb20bc520c1fd9c791ef324bfdb728c18"
+        }
+      ],
+      "observedAtOffsetMinutes": 0
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "channelId": "C0CNQETUDPS",
+      "root": "1796100465.528079",
+      "versions": [
+        {
+          "versionNo": 1,
+          "summary": "In GET /users/{id}, replace user_name with display_name in the profile response; rename it in the serializer and openapi.yaml in one PR, no alias.",
+          "aiStatus": "likely_agreed",
+          "evidence": [
+            {
+              "message": "1796100465.528079",
+              "role": "proposal",
+              "digest": "5e17c77d3643c39258f27cb0c766adc1c6a9a6411c78c5e2e0a3a73427b3cc2a"
+            },
+            {
+              "message": "1796100491.833589",
+              "role": "agreement",
+              "digest": "706366e37463177405cc57b9c4ab99feb20bc520c1fd9c791ef324bfdb728c18"
+            }
+          ],
+          "observationKey": "T1",
+          "promptVersion": "extract_decisions@1",
+          "createdBy": "ai_reread",
+          "createdAtOffsetMinutes": 0
+        }
+      ],
+      "human": {
+        "status": "confirmed",
+        "by": "priya",
+        "atOffsetMinutes": 0,
+        "versionNo": 1,
+        "supersededBy": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "number": 5,
+  "key": "A",
+  "title": "Update user profile API response",
+  "body": "Renames user_name to display_name in GET /users/{id}, as agreed in {{slack-permalink:C0FXBACKAPI:-8640:0}}.",
+  "author": "priya-caac-fixture",
+  "state": "open",
+  "baseRef": "main",
+  "headSha": "feb9446e75be43197d94011b49b0b226841f2005",
+  "createdOffsetMinutes": -7200,
+  "updatedOffsetMinutes": -7150,
+  "files": [
+    {
+      "path": "backend/openapi.yaml",
+      "status": "modified",
+      "previousPath": null,
+      "additions": 2,
+      "deletions": 2,
+      "patch": "@@ -33,11 +33,11 @@\n   schemas:\n     UserProfile:\n       type: object\n-      required: [id, user_name, avatar_url]\n+      required: [id, display_name, avatar_url]\n       properties:\n         id:\n           type: string\n-        user_name:\n+        display_name:\n           type: string\n         avatar_url:\n           type: string"
+    },
+    {
+      "path": "backend/src/serializers/userSerializer.ts",
+      "status": "modified",
+      "previousPath": null,
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -9,7 +9,7 @@\n export function serializeUser(user: UserRecord) {\n   return {\n     id: user.id,\n-    user_name: user.login,\n+    display_name: user.displayName,\n     avatar_url: user.avatarUrl,\n   };\n }"
+    }
+  ],
+  "headFiles": [
+    {
+      "path": "backend/openapi.yaml",
+      "blobSha": "6c406dac0db990e0c93ee5a2c7344d9eac13b025"
+    },
+    {
+      "path": "backend/src/serializers/userSerializer.ts",
+      "blobSha": "57b43425d4235427298f6c7809408f0e28b7a12a"
+    }
+  ]
+}

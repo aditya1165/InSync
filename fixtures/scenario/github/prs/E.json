@@ -1,0 +1,28 @@
+{
+  "number": 9,
+  "key": "E",
+  "title": "Cache dependencies in CI",
+  "body": "Caches npm dependencies so CI runs faster.",
+  "author": "sam-caac-fixture",
+  "state": "merged",
+  "baseRef": "main",
+  "headSha": "e219f360c627e7373fe8d98395c6d114bbfbd931",
+  "createdOffsetMinutes": -4000,
+  "updatedOffsetMinutes": -3900,
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "status": "modified",
+      "previousPath": null,
+      "additions": 2,
+      "deletions": 1,
+      "patch": "@@ -13,5 +13,6 @@\n       - uses: actions/setup-node@v4\n         with:\n           node-version: 20\n-      - run: npm install\n+          cache: npm\n+      - run: npm ci\n       - run: npm test"
+    }
+  ],
+  "headFiles": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "blobSha": "0d73026e8f51f267dce449248433f4ac96f3be9c"
+    }
+  ]
+}

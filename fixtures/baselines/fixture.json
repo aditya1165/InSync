@@ -1,0 +1,157 @@
+{
+  "mode": "fixture",
+  "components": [
+    {
+      "id": "profile-settings",
+      "name": "ProfileSettings",
+      "paths": [
+        "frontend/src/components/ProfileSettings.tsx"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "pathTemplate": "/users/{id}",
+          "responseIdentifiers": [
+            "profile",
+            "useUserProfile"
+          ]
+        }
+      ],
+      "mappingVersion": 1,
+      "verified": {
+        "by": "priya",
+        "atOffsetMinutes": -10080
+      }
+    },
+    {
+      "id": "notification-preferences",
+      "name": "NotificationPreferences",
+      "paths": [
+        "frontend/src/components/NotificationPreferences.tsx"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "pathTemplate": "/notifications/preferences",
+          "responseIdentifiers": [
+            "prefs",
+            "useNotificationPreferences"
+          ]
+        }
+      ],
+      "mappingVersion": 1,
+      "verified": null
+    },
+    {
+      "id": "order-history",
+      "name": "OrderHistory",
+      "paths": [
+        "frontend/src/components/OrderHistory.tsx"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "pathTemplate": "/orders",
+          "responseIdentifiers": [
+            "orders",
+            "useOrders"
+          ]
+        }
+      ],
+      "mappingVersion": 1,
+      "verified": {
+        "by": "priya",
+        "atOffsetMinutes": -10080
+      }
+    }
+  ],
+  "taskComponents": [
+    {
+      "taskId": 1,
+      "componentId": "profile-settings"
+    },
+    {
+      "taskId": 2,
+      "componentId": "notification-preferences"
+    },
+    {
+      "taskId": 4,
+      "componentId": "order-history"
+    }
+  ],
+  "observations": [
+    {
+      "kind": "slack_thread",
+      "channelId": "C0FXBACKAPI",
+      "root": {
+        "offsetMinutes": -8640,
+        "seq": 0
+      },
+      "key": "T1",
+      "fingerprint": "f618169adcf60f3dfd0dab641ff826428afb86786c661c1a447a008c337c23e2",
+      "messageDigests": [
+        {
+          "message": {
+            "offsetMinutes": -8640,
+            "seq": 0
+          },
+          "digest": "43093d88d1ba5c6005f893eeb80b97b848b4f8054c9c206b816e7d360c67bd3d"
+        },
+        {
+          "message": {
+            "offsetMinutes": -8595,
+            "seq": 0
+          },
+          "digest": "6a5e880f13d882e23644bab6c02c28f8f439be9784adc2e6bfe119e05ec0fbc6"
+        }
+      ],
+      "observedAtOffsetMinutes": -8500
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "channelId": "C0FXBACKAPI",
+      "root": {
+        "offsetMinutes": -8640,
+        "seq": 0
+      },
+      "versions": [
+        {
+          "versionNo": 1,
+          "summary": "In GET /users/{id}, replace user_name with display_name in the profile response; rename it in the serializer and openapi.yaml in one PR, no alias.",
+          "aiStatus": "likely_agreed",
+          "evidence": [
+            {
+              "message": {
+                "offsetMinutes": -8640,
+                "seq": 0
+              },
+              "role": "proposal",
+              "digest": "43093d88d1ba5c6005f893eeb80b97b848b4f8054c9c206b816e7d360c67bd3d"
+            },
+            {
+              "message": {
+                "offsetMinutes": -8595,
+                "seq": 0
+              },
+              "role": "agreement",
+              "digest": "6a5e880f13d882e23644bab6c02c28f8f439be9784adc2e6bfe119e05ec0fbc6"
+            }
+          ],
+          "observationKey": "T1",
+          "promptVersion": "extract_decisions@1",
+          "createdBy": "ai_reread",
+          "createdAtOffsetMinutes": -8500
+        }
+      ],
+      "human": {
+        "status": "confirmed",
+        "by": "priya",
+        "atOffsetMinutes": -8400,
+        "versionNo": 1,
+        "supersededBy": null
+      }
+    }
+  ]
+}

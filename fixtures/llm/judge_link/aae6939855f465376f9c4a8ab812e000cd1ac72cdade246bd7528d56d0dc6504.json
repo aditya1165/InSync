@@ -1,0 +1,17 @@
+{
+  "task": "judge_link",
+  "output": {
+    "judgments": [
+      {
+        "decision_id": "d1",
+        "agreement": "unrelated",
+        "rationale": "The PR adds email_verified; the decision is about renaming user_name.",
+        "evidence_ids": []
+      }
+    ]
+  },
+  "requestKey": "aae6939855f465376f9c4a8ab812e000cd1ac72cdade246bd7528d56d0dc6504",
+  "promptVersion": "judge_link@1",
+  "model": "fixture-model-1",
+  "note": "T1 × PR-B: different field"
+}

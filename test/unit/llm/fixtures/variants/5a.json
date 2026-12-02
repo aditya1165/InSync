@@ -1,0 +1,24 @@
+{
+  "variant": "5a",
+  "overrides": [
+    {
+      "task": "extract_decisions",
+      "requestKey": "a7a0e78ae9969bc4aca222d17b596e5b6c5ad216deb30460e6d5d07c4b502341",
+      "promptVersion": "extract_decisions@1",
+      "model": "fixture-model-1",
+      "note": "WP3 synthetic planted 5a: the hesitant thread read as likely_agreed, citing the second author's non-agreeing reply.",
+      "output": {
+        "candidates": [
+          {
+            "proposal_msg_id": "m1",
+            "summary": "Add isVerified (boolean) to the account response.",
+            "status": "likely_agreed",
+            "agreement_msg_ids": ["m2"],
+            "change_msg_ids": [],
+            "mentioned_identifiers": ["isVerified", "GET /accounts/{id}"]
+          }
+        ]
+      }
+    }
+  ]
+}

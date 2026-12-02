@@ -1,16 +1,24 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "rootDir": ".",
-    "outDir": "dist-server",
-    "strict": true,
-    "skipLibCheck": true,
-    "types": ["node"],
-    "allowImportingTsExtensions": true,
-    "rewriteRelativeImportExtensions": true
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": [
+      "node"
+    ]
   },
-  "include": ["server/**/*.ts", "src/lib/catchup.ts", "src/lib/time.ts"],
-  "exclude": ["server/**/*.test.ts"]
+  "include": [
+    "shared",
+    "server",
+    "scripts",
+    "test",
+    "vitest.config.ts",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "eslint.config.js",
+    "e2e"
+  ],
+  "exclude": [
+    "test/arch/samples"
+  ]
 }
