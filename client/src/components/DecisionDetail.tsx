@@ -16,6 +16,7 @@ import { t, text } from '../lib/text.ts';
 import { ActionBar, displayedActions } from './ActionBar.tsx';
 import { Button } from './Button.tsx';
 import { ChipStack } from './ChipStack.tsx';
+import { Icon } from './Icon.tsx';
 import { LinkRow } from './LinkRow.tsx';
 import { Notice } from './Notice.tsx';
 import { SegmentedControl } from './SegmentedControl.tsx';
@@ -125,7 +126,7 @@ function Loaded({ detail, setDetail, headingId, labels }: { detail: Detail; setD
 
   return (
     <>
-      <div className="item-header">
+      <div className="item-header decision-header">
         <h2 id={headingId}>{`${detail.id} · ${detail.title}`}</h2>
         <span className="chips">
           <span className="chip chip--neutral">{`#${detail.channel.name}`}</span>
@@ -133,56 +134,79 @@ function Loaded({ detail, setDetail, headingId, labels }: { detail: Detail; setD
         </span>
       </div>
 
-      <section className="section">
-        {detail.thread.deleted ? <p className="muted">{t('thread.deleted_notice')}</p> : <Messages key={`${detail.id}:${detail.readings.current.versionId}:${detail.setStatus?.observationId ?? detail.version}`} detail={detail} />}
-        {!detail.thread.viewerInThread ? <Notice tone="info" lines={[label('thread.not_in_thread')]} /> : null}
-      </section>
+      <div className="decision-detail__grid">
+        <div className="decision-detail__col">
+          <section className="section">
+            <h3 className="detail-heading">
+              <span className="tile tile--discussion">
+                <Icon name="discussion" size={18} />
+              </span>
+              {t('decisions.section_thread')}
+            </h3>
+            {detail.thread.deleted ? <p className="muted">{t('thread.deleted_notice')}</p> : <Messages key={`${detail.id}:${detail.readings.current.versionId}:${detail.setStatus?.observationId ?? detail.version}`} detail={detail} />}
+            {!detail.thread.viewerInThread ? <Notice tone="info" lines={[label('thread.not_in_thread')]} /> : null}
+          </section>
+        </div>
 
-      <section className="section">
-        {readings.earlier ? <ReadingView reading={readings.earlier} /> : null}
-        {readings.notice ? <Notice lines={[readings.notice]} /> : null}
-        <ReadingView reading={readings.current} ai />
-      </section>
+        <div className="decision-detail__col">
+          <section className="section">
+            <h3 className="detail-heading">
+              <span className="tile tile--why">
+                <Icon name="why" size={18} />
+              </span>
+              {t('decisions.section_reading')}
+            </h3>
+            {readings.earlier ? <ReadingView reading={readings.earlier} /> : null}
+            {readings.notice ? <Notice lines={[readings.notice]} /> : null}
+            <ReadingView reading={readings.current} ai />
+          </section>
 
-      {detail.setStatus && entry ? (
-        <section className="section">
-          <h3 id={setStatusHeadingId}>{text(detail.setStatus.heading)}</h3>
-          {save.state.notice ? <Notice lines={[save.state.notice]} focus /> : null}
-          {!entry.enabled && entry.reason ? (
-            <p id={reasonId} className="action-bar__reason">
-              {t(entry.reason === 'checking_evidence' ? 'evidence.checking' : 'evidence.unavailable_retry_first')}
-            </p>
-          ) : null}
-          <SegmentedControl
-            options={options.map((value) => ({ value, label: label(`set_status.${value}`) }))}
-            value={choice}
-            onChange={setChoice}
-            labelledBy={setStatusHeadingId}
-            disabledReasonId={entry.enabled ? null : reasonId}
-          />
-          {choice === 'superseded' && entry.enabled ? (
-            <label className="field">
-              {t('set_status.superseded_by_field')}
-              <input value={supersededBy} onChange={(e) => setSupersededBy(e.target.value)} aria-invalid={invalid ? 'true' : undefined} />
-            </label>
-          ) : null}
-          {choice && entry.enabled ? (
-            <span>
-              <Button variant="primary" busy={save.state.busy === 'set_status'} onClick={submit}>
-                {t('action.save')}
-              </Button>
-            </span>
-          ) : null}
-          <SaveError error={save.state.error} onRetry={save.state.retry} />
-          <ActionBar actions={detail.allowedActions} evidenceState={detail.evidenceState} recheck={recheck} onAction={onAction} busyAction={save.state.busy} exclude={['set_status']} labels={labels} />
-        </section>
-      ) : (
-        <ActionBar actions={detail.allowedActions} evidenceState={detail.evidenceState} recheck={recheck} onAction={onAction} busyAction={save.state.busy} exclude={['set_status']} labels={labels} />
-      )}
+          {detail.setStatus && entry ? (
+            <section className="section">
+              <h3 id={setStatusHeadingId}>{text(detail.setStatus.heading)}</h3>
+              {save.state.notice ? <Notice lines={[save.state.notice]} focus /> : null}
+              {!entry.enabled && entry.reason ? (
+                <p id={reasonId} className="action-bar__reason">
+                  {t(entry.reason === 'checking_evidence' ? 'evidence.checking' : 'evidence.unavailable_retry_first')}
+                </p>
+              ) : null}
+              <SegmentedControl
+                options={options.map((value) => ({ value, label: label(`set_status.${value}`) }))}
+                value={choice}
+                onChange={setChoice}
+                labelledBy={setStatusHeadingId}
+                disabledReasonId={entry.enabled ? null : reasonId}
+              />
+              {choice === 'superseded' && entry.enabled ? (
+                <label className="field">
+                  {t('set_status.superseded_by_field')}
+                  <input value={supersededBy} onChange={(e) => setSupersededBy(e.target.value)} aria-invalid={invalid ? 'true' : undefined} />
+                </label>
+              ) : null}
+              {choice && entry.enabled ? (
+                <span>
+                  <Button variant="primary" busy={save.state.busy === 'set_status'} onClick={submit}>
+                    {t('action.save')}
+                  </Button>
+                </span>
+              ) : null}
+              <SaveError error={save.state.error} onRetry={save.state.retry} />
+              <ActionBar actions={detail.allowedActions} evidenceState={detail.evidenceState} recheck={recheck} onAction={onAction} busyAction={save.state.busy} exclude={['set_status']} labels={labels} />
+            </section>
+          ) : (
+            <ActionBar actions={detail.allowedActions} evidenceState={detail.evidenceState} recheck={recheck} onAction={onAction} busyAction={save.state.busy} exclude={['set_status']} labels={labels} />
+          )}
+        </div>
+      </div>
 
       {suggested.length > 0 ? (
         <section className="section">
-          <h3>{t('link.suggested_heading')}</h3>
+          <h3 className="detail-heading">
+            <span className="tile">
+              <Icon name="link" size={18} />
+            </span>
+            {t('link.suggested_heading')}
+          </h3>
           <ul className="stack">
             {suggested.map((link) => (
               <LinkRow key={link.id} link={link} onReplace={replaceLink} threadRef={detail.thread.ref} />
@@ -192,7 +216,12 @@ function Loaded({ detail, setDetail, headingId, labels }: { detail: Detail; setD
       ) : null}
       {decided.length > 0 ? (
         <section className="section">
-          <h3>{t('decisions.column.linked_prs')}</h3>
+          <h3 className="detail-heading">
+            <span className="tile">
+              <Icon name="link" size={18} />
+            </span>
+            {t('decisions.column.linked_prs')}
+          </h3>
           <ul className="stack">
             {decided.map((link) => (
               <LinkRow key={link.id} link={link} onReplace={replaceLink} threadRef={detail.thread.ref} />
@@ -217,7 +246,8 @@ function Messages({ detail }: { detail: Detail }) {
           return (
             <li key={m.ts} className="message">
               <span className="message__head">
-                <strong>{m.author.displayName}</strong>
+                {/* After a restart the detail's author cache is empty until the thread is fetched again; the evidence excerpt has it. */}
+                <strong>{m.author.displayName || quoted?.author.displayName}</strong>
                 <span className="muted small">{fmtTime(new Date(Number(m.ts.split('.')[0]) * 1000).toISOString())}</span>
                 {m.tags.map((tag) => (
                   <StatusChip key={tag} label={label(`thread.${tag}`)} />

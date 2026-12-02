@@ -395,6 +395,16 @@ export const VOCABULARY = {
   'decisions.column.status': e('Status', 'plain', null, 'D11'),
   'decisions.column.linked_prs': e('Linked PRs', 'plain', null, 'D11; DR3-6'),
   'decisions.column.thread': e('Thread', 'plain', null, 'D11'),
+  'decisions.lead': p('What the team discussed in Slack, and which pull requests may carry it out. AI readings stay unverified until a person confirms them.', 'plain', null, 'InSync layout: Decisions & links'),
+  'decisions.stat_confirmed': p('Confirmed decisions', 'plain', null, 'InSync layout: Decisions & links summary'),
+  'decisions.stat_unverified': p('Not yet verified', 'plain', null, 'InSync layout: Decisions & links summary and filter'),
+  'decisions.stat_unresolved': p('Still unresolved', 'plain', null, 'InSync layout: Decisions & links summary and filter'),
+  'decisions.stat_links': p('Links to review', 'plain', null, 'InSync layout: Decisions & links summary'),
+  'decisions.filter_label': p('Show', 'plain', null, 'InSync layout: Decisions & links filter'),
+  'decisions.filter_all': p('All decisions', 'plain', null, 'InSync layout: Decisions & links filter'),
+  'decisions.filter_empty': p('No decisions match this filter.', 'plain', null, 'InSync layout: Decisions & links filter'),
+  'decisions.section_thread': p('Slack conversation', 'plain', null, 'InSync layout: decision detail'),
+  'decisions.section_reading': p("InSync's reading", 'plain', null, 'InSync layout: decision detail'),
 
   // ── Review queue (DR3-2, D2) ──────────────────────────────────────────────────────────────────
   'queue.tab.resolved': e('Resolved', 'plain', null, 'DR3-2'),

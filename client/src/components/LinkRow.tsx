@@ -68,7 +68,8 @@ export function LinkRow({ link, onReplace, threadRef, labels, as = 'li', reviewE
   return (
     <Tag className="link-row">
       <div className="link-row__main">
-        <h4>{`#${link.pr.number} ${link.pr.title}`}</h4>
+        {/* Until the PR is fetched again after a restart, its title is just "#<number>": don't print it twice. */}
+        <h4>{`#${link.pr.number} ${link.pr.title === `#${link.pr.number}` ? t('mywork.evidence_pr') : link.pr.title}`}</h4>
         <span className="chips">
           <StatusChip label={link.pr.stateLabel} />
           {link.classification ? <StatusChip label={link.classification.label} tone={link.classification.tone} /> : null}
