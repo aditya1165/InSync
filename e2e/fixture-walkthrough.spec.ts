@@ -117,7 +117,7 @@ test('facilitator reset locks the study persona and clears an open participant s
     await page.reload();
     await expect(page.getByText(/This session was reset by the facilitator/)).toBeVisible();
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page.getByRole('heading', { name: 'Catch-up' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /See what may affect/ })).toBeVisible();
   } finally {
     await facilitator.close();
   }
@@ -255,12 +255,14 @@ test('Catch-up and Review queue use the fixture state and offer the next action'
   await expect(page.getByText(/Pick one of your tasks/)).toBeVisible();
   await page.getByRole('link', { name: 'Review queue' }).click();
   await expect(page.getByText('Nothing needs review.', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Catch-up' }).click();
-  await page.getByRole('combobox', { name: 'Catch-up' }).press('ArrowDown');
+  await page.getByRole('link', { name: 'My work' }).click();
+  await page.getByRole('group', { name: 'My tasks' }).getByRole('button', { name: /^GitHub · #1 / }).click();
+  await page.getByRole('button', { name: 'Catch me up' }).click();
   for (const number of [5, 6]) {
-    const opener = page.getByRole('button', { name: new RegExp(`^#${number} `) });
-    await opener.click();
-    const card = page.locator('article').filter({ has: opener });
+    // My work dashboard: pick the change from the list, then review it in the detail panel.
+    await page.getByRole('list', { name: 'Proposed changes' }).getByRole('button', { name: new RegExp(`^PR #${number} `) }).click();
+    const card = page.locator('article.change-detail');
+    await expect(card.getByRole('heading', { level: 3 })).toBeVisible();
     await card.getByRole('button', { name: 'Confirm', exact: true }).click();
     await expect(card.getByRole('status')).toContainText('Confirmed by you');
   }

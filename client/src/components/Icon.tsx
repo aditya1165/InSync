@@ -27,11 +27,13 @@ import {
   ListChecks,
   LoaderCircle,
   Lock,
+  MessageSquareText,
   MessagesSquare,
   Network,
   OctagonAlert,
   Sparkles,
   Sun,
+  Ticket,
   Trash2,
   TriangleAlert,
   X,
@@ -74,6 +76,8 @@ const LAYOUT_ICONS = {
   'chevrons-up-down': ChevronsUpDown,
   sun: Sun,
   moon: Moon,
+  'my-work': Ticket,
+  'team-activity': MessageSquareText,
 } satisfies Record<string, LucideIcon>;
 export type LayoutIcon = keyof typeof LAYOUT_ICONS;
 

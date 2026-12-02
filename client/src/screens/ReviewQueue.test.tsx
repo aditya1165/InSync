@@ -69,7 +69,7 @@ describe('Review queue: detail (D2, D5)', () => {
     expect(within(panel).getAllByText(t('queue.type.impact')).length).toBeGreaterThan(0);
     expect(within(panel).getAllByText(t('pr_state.may_affect_open')).length).toBeGreaterThan(0);
     const open = within(panel).getByRole('link', { name: t('queue.open_card') });
-    expect(open.getAttribute('href')).toBe('/catchup?task=1&card=12%3Acmp-card');
+    expect(open.getAttribute('href')).toBe('/my-work?task=1&card=12%3Acmp-card');
     const evidence = within(panel).getByRole('heading', { name: t('card.section.evidence') });
     const ai = within(panel).getByText(t('uncertainty.ai_suggestion'));
     const confirm = within(panel).getByRole('button', { name: t('action.confirm') });

@@ -26,3 +26,5 @@ export const updatesResponseSchema = z.object({
   epoch: epochSchema,
   problems: z.array(z.object({ reason: partialReasonSchema, label: labelRefSchema })).optional(),
 });
+
+export type UpdatesResponse = z.infer<typeof updatesResponseSchema>;

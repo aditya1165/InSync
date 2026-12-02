@@ -50,13 +50,11 @@ function savedLabel(card: ImpactCard): LabelRef | null {
   return null;
 }
 
-export function ChangeCard({ card, onReplace, expanded, onToggle, runId = null, labels }: ChangeCardProps) {
+/** The review actions and evidence re-check behind an impact card; shared by ChangeCard and My work's dashboard. */
+export function useImpactActions(card: ImpactCard, onReplace: (card: ImpactCard) => void, runId: string | null = null) {
   const { api, pollMs } = useApp();
   const recheck = useRecheck(card.evidenceState, impactRefs(card), { type: 'impact', id: String(card.review.itemId) }, card.epoch, impactCardSchema, onReplace);
   const save = useItemSave(impactCardSchema, onReplace, 'save.card_not_saved');
-  const collapsible = onToggle !== undefined;
-  const open = !collapsible || expanded === true;
-  const bodyId = `card-body-${card.cardId}`;
   const checking = card.evidenceState === 'expired' && recheck === 'checking';
   const recheckFailed = card.evidenceState === 'expired' && recheck === 'failed';
 
@@ -105,6 +103,14 @@ export function ChangeCard({ card, onReplace, expanded, onToggle, runId = null, 
         return;
     }
   };
+  return { recheck, save, onAction, checking, recheckFailed };
+}
+
+export function ChangeCard({ card, onReplace, expanded, onToggle, runId = null, labels }: ChangeCardProps) {
+  const { recheck, save, onAction, checking, recheckFailed } = useImpactActions(card, onReplace, runId);
+  const collapsible = onToggle !== undefined;
+  const open = !collapsible || expanded === true;
+  const bodyId = `card-body-${card.cardId}`;
 
   const chips = (
     <span className="chips">
@@ -228,7 +234,7 @@ function EvidenceSection({ card, checking, failed }: { card: ImpactCard; checkin
   );
 }
 
-function Why({ card }: { card: ImpactCard }) {
+export function Why({ card }: { card: ImpactCard }) {
   const { explanation } = card.impact;
   return (
     <>
@@ -276,7 +282,7 @@ function Discussion({ card }: { card: ImpactCard }) {
   );
 }
 
-function NextActions({ card }: { card: ImpactCard }) {
+export function NextActions({ card }: { card: ImpactCard }) {
   const [shown, setShown] = useState<number | null>(null);
   return (
     <ul className="stack next-actions">
