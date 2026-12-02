@@ -80,6 +80,7 @@ export function CatchUp({ heading = 'nav.catchup', picker: pickerKind = 'select'
   const [selectedCard, setSelectedCard] = useState<string | null>(focusCard);
   // The dashboard shows each change's Slack channel and source; reloaded after each run (a scan may add decisions).
   const decisions = useLoad(dashboard ? () => api.call('decisions') : null, [api, dashboard, displayedRun]);
+  const reloadDecisions = decisions.reload;
   const previous = useRef<RunSnapshot | null>(null);
   const admission = useRef(0);
   const order = useRef<string[]>([]);
@@ -153,6 +154,7 @@ export function CatchUp({ heading = 'nav.catchup', picker: pickerKind = 'select'
       if (newCards > 0) announce(t('live.cards_arrived', { count: newCards }));
       if (snap.status !== 'running' && before?.status !== snap.status) {
         reloadTasks(); // the task's "last caught up" date has moved
+        reloadDecisions(); // the run's discussion scan may have stored new decisions
         announce(t('live.run_done'));
         for (const notice of snap.notices) {
           if (notice.kind === 'partial') announce(notice.lines.map(text).join(' '));
@@ -163,7 +165,7 @@ export function CatchUp({ heading = 'nav.catchup', picker: pickerKind = 'select'
       setRunSince(snap.window.kind === 'custom' ? snap.window.since : undefined);
       setDisplay({ status: snap.status, cards: snap.cards, notices: snap.notices, window: snap.window, coverage: snap.coverage, updatedAt: snap.finishedAt, stages: snap.stages });
     },
-    [announce, reloadTasks],
+    [announce, reloadTasks, reloadDecisions],
   );
   const poll = usePolledRun(pollId, onSnapshot, pollRetry);
 

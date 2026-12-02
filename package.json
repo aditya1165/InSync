@@ -21,7 +21,12 @@
     "test:arch": "vitest run --project arch",
     "test:component": "vitest run --project component",
     "test:e2e": "playwright test",
-    "gate": "node scripts/gate.ts"
+    "gate": "node scripts/gate.ts",
+    "build:client": "vite build",
+    "prestart:fixture": "npm run --silent build:client",
+    "start:fixture": "MODE=fixture HOST=127.0.0.1 PORT=8080 DATABASE_FILE=insync-fixture.db node --env-file-if-exists=.env server/main.ts",
+    "prestart:live": "npm run --silent build:client",
+    "start:live": "MODE=live HOST=127.0.0.1 PORT=8080 DATABASE_FILE=insync-live.db node --env-file-if-exists=.env server/main.ts"
   },
   "dependencies": {
     "@apidevtools/swagger-parser": "13.1.0",

@@ -64,6 +64,26 @@ describe('My work', () => {
     if (toggle) expect(toggle.getAttribute('aria-expanded')).toBe('true'); // only when the change has a linked thread
   });
 
+  it('confirms the suggested Slack-to-PR link from the From Slack card', async () => {
+    const fake = signedIn();
+    renderApp(fake, '/my-work?task=1');
+    await userEvent.click(await screen.findByRole('button', { name: t('mywork.catch_me_up') }));
+    const list = await screen.findByRole('list', { name: t('mywork.changes_label') }, { timeout: 3000 });
+    const slack = () => screen.getByRole('region', { name: t('mywork.from_slack') });
+    // Pick a change whose linked discussion can be confirmed here.
+    let confirm: HTMLElement | null = null;
+    for (const item of within(list).getAllByRole('button')) {
+      await userEvent.click(item);
+      confirm = await within(slack()).findByRole('button', { name: t('action.confirm_link') }).catch(() => null);
+      if (confirm && confirm.getAttribute('aria-disabled') !== 'true') break;
+      confirm = null;
+    }
+    expect(confirm).not.toBeNull();
+    await userEvent.click(confirm!);
+    await waitFor(() => expect(fake.callsTo('reviewLink')).toHaveLength(1));
+    expect(fake.callsTo('reviewLink')[0]).toMatchObject({ body: { action: 'confirm' } });
+  });
+
   it('has no axe violations', async () => {
     renderApp(signedIn(), '/my-work');
     await screen.findByRole('group', { name: t('mywork.tasks_title') });
@@ -103,6 +123,25 @@ describe('Team activity', () => {
     const thread = within(api).getByText(/^DEC-1 · /).closest('li') as HTMLElement;
     expect(within(thread).getByRole('link', { name: t('team.open_decision') }).getAttribute('href')).toBe('/decisions?d=DEC-1');
     expect(within(thread).getByRole('link', { name: t('team.open_slack') }).getAttribute('href')).toMatch(/^https:\/\/sample\.slack\.com\//);
+  });
+
+  it('highlights decisions, unresolved discussions, code changes and pending reviews, each with evidence links', async () => {
+    renderApp(signedIn(), '/team-activity');
+    const code = await screen.findByRole('region', { name: t('team.card_code') });
+    expect(within(code).getAllByRole('link', { name: new RegExp(t('team.evidence_github')) }).length).toBeGreaterThan(0);
+    const decisions = screen.getByRole('region', { name: t('team.card_decisions') });
+    const unresolved = screen.getByRole('region', { name: t('team.card_unresolved') });
+    expect(decisions).toBeTruthy();
+    expect(unresolved).toBeTruthy();
+    // Every decision item links to its Slack thread and keeps its own status chips.
+    const items = () => [...decisions.querySelectorAll<HTMLElement>('.highlight-item'), ...unresolved.querySelectorAll<HTMLElement>('.highlight-item')];
+    await waitFor(() => expect(items().length).toBeGreaterThan(0));
+    for (const item of items()) {
+      expect(within(item).getByRole('link', { name: new RegExp(t('team.evidence_slack')) }).getAttribute('href')).toMatch(/^https:\/\/sample\.slack\.com\//);
+    }
+    const next = screen.getByRole('region', { name: t('team.card_next') });
+    await waitFor(() => expect(within(next).getAllByRole('link', { name: new RegExp(t('team.open_review')) }).length).toBeGreaterThan(0));
+    expect(screen.getByRole('note').textContent).toContain(t('team.notice'));
   });
 
   it('filters by source', async () => {

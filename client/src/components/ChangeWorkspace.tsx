@@ -9,7 +9,10 @@ import type { ImpactCard } from '#shared/dto/cards.ts';
 import type { DecisionListItem } from '#shared/dto/decisions.ts';
 import type { EvidenceRef } from '#shared/evidence.ts';
 import { label } from '#shared/vocabulary.ts';
+import type { LinkItem } from '#shared/dto/links.ts';
+import { useApp } from '../app/context.tsx';
 import { SaveError } from '../app/save.tsx';
+import { useLoad } from '../api/hooks.ts';
 import { t, text } from '../lib/text.ts';
 import { ActionBar } from './ActionBar.tsx';
 import { Button } from './Button.tsx';
@@ -17,6 +20,7 @@ import { NextActions, useImpactActions, Why } from './ChangeCard.tsx';
 import { ChipStack } from './ChipStack.tsx';
 import { EvidenceRow } from './EvidenceRow.tsx';
 import { Icon } from './Icon.tsx';
+import { LinkRow } from './LinkRow.tsx';
 import { Notice } from './Notice.tsx';
 import { Chips, StatusChip } from './StatusChip.tsx';
 
@@ -171,8 +175,18 @@ interface FromSlackProps {
 }
 
 function FromSlack({ card, decisions, headingRef, showSource, onToggleSource }: FromSlackProps) {
+  const { api, bump } = useApp();
   const d = card.discussion;
   const decision = d.kind === 'linked' ? decisions.find((x) => x.id === d.decision.id) : undefined;
+  // The full link (binding, versions, allowed actions) so the person can confirm or reject it here (F5).
+  const linkId = d.kind === 'linked' ? d.link.id : null;
+  const links = useLoad(linkId !== null ? () => api.call('links') : null, [api, linkId]);
+  const link = links.data?.links.find((l) => l.id === linkId);
+  const threadRef: EvidenceRef | undefined = decision ? { kind: 'slack_thread', channel: decision.channel.id, rootTs: decision.rootTs } : undefined;
+  const replaceLink = (next: LinkItem) => {
+    if (links.data) links.setData({ ...links.data, links: links.data.links.map((l) => (l.id === next.id ? next : l)) });
+    bump(); // the review queue badge and Team activity's pending reviews
+  };
   return (
     <section className="dash-section" aria-labelledby="slack-heading">
       <div className="dash-section__head">
@@ -196,14 +210,20 @@ function FromSlack({ card, decisions, headingRef, showSource, onToggleSource }: 
             <ChipStack chips={d.decision.status.chips} />
           </div>
           <h3>{`${d.decision.id} · ${d.decision.title}`}</h3>
-          <Chips labels={d.link.headline} />
-          <ChipStack chips={d.link.chips} />
-          {d.link.confidence ? (
-            <span className="chips small">
-              <StatusChip label={label(`confidence.${d.link.confidence}`)} />
-              <span className="muted">{d.link.signals.map((s) => t(`signal.${s}`)).join(' · ')}</span>
-            </span>
-          ) : null}
+          {link ? (
+            <LinkRow as="div" link={link} onReplace={replaceLink} threadRef={threadRef} />
+          ) : (
+            <>
+              <Chips labels={d.link.headline} />
+              <ChipStack chips={d.link.chips} />
+              {d.link.confidence ? (
+                <span className="chips small">
+                  <StatusChip label={label(`confidence.${d.link.confidence}`)} />
+                  <span className="muted">{d.link.signals.map((s) => t(`signal.${s}`)).join(' · ')}</span>
+                </span>
+              ) : null}
+            </>
+          )}
           {d.moreLinksNotChecked > 0 ? <p className="muted small">{t('link.more_not_checked', { count: d.moreLinksNotChecked })}</p> : null}
           <div className="slack-card__actions">
             {decision ? (
@@ -217,7 +237,7 @@ function FromSlack({ card, decisions, headingRef, showSource, onToggleSource }: 
               {t('mywork.view_decision')}
             </Link>
           </div>
-          {showSource && decision ? <EvidenceRow evidenceRef={{ kind: 'slack_thread', channel: decision.channel.id, rootTs: decision.rootTs }} /> : null}
+          {showSource && threadRef ? <EvidenceRow evidenceRef={threadRef} /> : null}
         </article>
       ) : null}
     </section>
