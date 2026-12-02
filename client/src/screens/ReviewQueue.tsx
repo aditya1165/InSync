@@ -146,7 +146,7 @@ function QueueDetail({ item, headingId, onReplace }: { item: ReviewQueueItem; he
   const decisionHeadingId = useId();
   const destination =
     item.destination.screen === 'catchup' ? (
-      <Link to={`/catchup?task=${item.destination.taskId}&card=${encodeURIComponent(item.destination.cardId)}`}>{t('queue.open_card')}</Link>
+      <Link to={`/my-work?task=${item.destination.taskId}&card=${encodeURIComponent(item.destination.cardId)}`}>{t('queue.open_card')}</Link>
     ) : (
       <Link to={`/decisions?d=${encodeURIComponent(item.destination.decisionId)}`}>{t('nav.decisions')}</Link>
     );

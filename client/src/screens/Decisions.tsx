@@ -3,6 +3,7 @@
 // stacking two chips) and the detail panel.
 import { useCallback, useId, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import type { DecisionListItem } from '#shared/dto/decisions.ts';
 import type { RunSnapshot } from '#shared/dto/runs.ts';
 import { label } from '#shared/vocabulary.ts';
 import { useApp, useErrorRouter } from '../app/context.tsx';
@@ -13,9 +14,22 @@ import { DecisionDetailPanel } from '../components/DecisionDetail.tsx';
 import { ListDetail, listKeys } from '../components/ListDetail.tsx';
 import { useAnnounce } from '../components/LiveRegion.tsx';
 import { Notice } from '../components/Notice.tsx';
+import { SegmentedControl } from '../components/SegmentedControl.tsx';
 import { StageStrip } from '../components/StageStrip.tsx';
-import { fmtChannels } from '../lib/format.ts';
+import { fmtChannels, fmtTime } from '../lib/format.ts';
 import { t, text } from '../lib/text.ts';
+
+type Filter = 'all' | 'confirmed' | 'unverified' | 'unresolved';
+const isConfirmed = (d: DecisionListItem) => d.status.sm === 'confirmed';
+const isUnresolved = (d: DecisionListItem) => d.status.sm === 'unresolved' || (d.status.sm === 'candidate' && d.status.aiStatus === 'unresolved');
+const isUnverified = (d: DecisionListItem) => d.status.sm === 'candidate' && !isUnresolved(d);
+const FILTERS: Record<Exclude<Filter, 'all'>, (d: DecisionListItem) => boolean> = { confirmed: isConfirmed, unverified: isUnverified, unresolved: isUnresolved };
+const FILTER_OPTIONS = [
+  { value: 'all', label: label('decisions.filter_all') },
+  { value: 'confirmed', label: label('set_status.confirmed') },
+  { value: 'unverified', label: label('decisions.stat_unverified') },
+  { value: 'unresolved', label: label('decisions.stat_unresolved') },
+] as const;
 
 export function Decisions() {
   const { api, revision } = useApp();
@@ -30,6 +44,10 @@ export function Decisions() {
   const [snapshot, setSnapshot] = useState<RunSnapshot | null>(null);
   const [scanError, setScanError] = useState(false);
   const list = useLoad(() => api.call('decisions'), [api, revision, scanTick]);
+  // Links waiting for this person's review, for the summary (the queue is the source of truth).
+  const queue = useLoad(() => api.call('reviewQueue', { query: { tab: 'needs_review', type: 'link' } }), [api, revision, scanTick]);
+  const [filter, setFilter] = useState<Filter>('all');
+  const filterId = useId();
 
   const onSnapshot = useCallback(
     (snap: RunSnapshot) => {
@@ -58,7 +76,9 @@ export function Decisions() {
   const select = (id: string | null) => setParams(id ? { d: id } : {});
   const scanning = poll.status === 'polling';
   const failed = scanError || poll.status === 'lost' || (snapshot !== null && snapshot.status === 'failed');
-  const decisions = list.data?.decisions ?? [];
+  const all = list.data?.decisions ?? [];
+  const counts = { confirmed: all.filter(isConfirmed).length, unverified: all.filter(isUnverified).length, unresolved: all.filter(isUnresolved).length };
+  const decisions = filter === 'all' ? all : all.filter(FILTERS[filter]);
 
   const listView = (
     <table className="decisions-table">
@@ -113,11 +133,43 @@ export function Decisions() {
   return (
     <div className="stack">
       <div className="screen-head">
-        <h1>{t('nav.decisions')}</h1>
-        <Button variant="primary" busy={scanning} onClick={scan}>
-          {t('action.scan')}
-        </Button>
+        <div className="screen-head__title">
+          <h1>{t('nav.decisions')}</h1>
+          <p className="freshness">{t('decisions.lead')}</p>
+        </div>
+        <div className="toolbar">
+          {list.data?.lastScan ? <span className="muted small">{t('catchup.updated', { time: fmtTime(list.data.lastScan.finishedAt) })}</span> : null}
+          <Button variant="primary" busy={scanning} onClick={scan}>
+            {t('action.scan')}
+          </Button>
+        </div>
       </div>
+      {list.data && all.length > 0 ? (
+        <>
+          <dl className="activity-stats">
+            <div className="stat--ok">
+              <dt>{t('decisions.stat_confirmed')}</dt>
+              <dd>{counts.confirmed}</dd>
+            </div>
+            <div className="stat--warn">
+              <dt>{t('decisions.stat_unverified')}</dt>
+              <dd>{counts.unverified}</dd>
+            </div>
+            <div className="stat--danger">
+              <dt>{t('decisions.stat_unresolved')}</dt>
+              <dd>{counts.unresolved}</dd>
+            </div>
+            <div>
+              <dt>{t('decisions.stat_links')}</dt>
+              <dd>{queue.data ? queue.data.counts.needs_review.link : '–'}</dd>
+            </div>
+          </dl>
+          <span className="filter-group">
+            <span id={filterId} className="muted small">{t('decisions.filter_label')}</span>
+            <SegmentedControl options={FILTER_OPTIONS} value={filter} onChange={setFilter} labelledBy={filterId} />
+          </span>
+        </>
+      ) : null}
       {scanning && snapshot ? <StageStrip stages={snapshot.stages} /> : null}
       {failed && !scanning ? (
         <Notice lines={[label('decisions.slack_unreachable')]} tone="plain">
@@ -142,8 +194,10 @@ export function Decisions() {
           </span>
         </div>
       ) : null}
+      {all.length > 0 && decisions.length === 0 ? <p className="muted">{t('decisions.filter_empty')}</p> : null}
       {decisions.length > 0 ? (
         <ListDetail
+          variant="stacked"
           list={listView}
           detailLabelId={detailHeadingId}
           onClose={() => select(null)}

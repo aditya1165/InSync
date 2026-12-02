@@ -11,7 +11,7 @@ describe('Facilitator', () => {
   it('is not in the navigation', async () => {
     renderApp(new FakeApi({ personaId: 'pat' }), '/catchup');
     const nav = await screen.findByRole('navigation');
-    expect([...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/catchup', '/decisions', '/review-queue', '/dependencies']);
+    expect([...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/my-work', '/team-activity', '/decisions', '/review-queue', '/dependencies']);
   });
 
   it('asks for the admin code, then offers mode, variant, study persona and reset', async () => {

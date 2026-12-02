@@ -3,6 +3,7 @@ import type { EvidenceRef, Excerpt } from '#shared/evidence.ts';
 import type { ObservationOutcome } from '../commands/pipeline-api.ts';
 import { availability } from '../rules/availability.ts';
 import { contractDiff, diffOperation } from '../rules/contractDiff.ts';
+import { slackAuthor } from '../rules/slackAuthor.ts';
 import { prSubject, type SubjectKey } from '../rules/subjects.ts';
 import { sha256Hex } from '../rules/text.ts';
 import { pullKey } from '../sources/cache.ts';
@@ -42,11 +43,7 @@ export function createEvidence(deps: PipelineDeps) {
     const [channel = '', rootTs = ''] = subject.id.split(':');
     return { channel, rootTs };
   };
-  const author = (user: string) => {
-    const entry = Object.entries(deps.roster.identities.fixture).find(([, identity]) => identity.slackUserId === user);
-    const member = deps.roster.personas.find(({ id }) => id === entry?.[0]);
-    return { personaId: member?.id ?? null, displayName: member?.displayName ?? 'Team member' };
-  };
+  const author = (user: string) => slackAuthor(deps.roster, deps.mode ?? queries.getSettings().mode, user);
   const subjectPorts = (subject: SubjectKey, pinnedRefs: readonly string[] = []) => {
     const { channel, rootTs } = splitThread(subject);
     return scopedSources(deps, {

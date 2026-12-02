@@ -9,13 +9,16 @@ import type { Persona } from '#shared/dto/session.ts';
 import { label } from '#shared/vocabulary.ts';
 import type { VocabularyKey } from '#shared/vocabulary.ts';
 import { Icon } from '../components/Icon.tsx';
+import type { LayoutIcon } from '../components/Icon.tsx';
 import { StatusChip } from '../components/StatusChip.tsx';
 import { tk, t } from '../lib/text.ts';
 import { useApp, useErrorRouter } from './context.tsx';
 import { useTheme } from './theme.ts';
 
-const NAV: Array<{ to: string; key: VocabularyKey; icon: 'history' | 'git-merge' | 'list-checks' | 'network' }> = [
-  { to: '/catchup', key: 'nav.catchup', icon: 'history' },
+// InSync layout: My work and Team activity first; the CAAC review and setup screens follow.
+const NAV: Array<{ to: string; key: VocabularyKey; icon: 'git-merge' | 'list-checks' | 'network' | LayoutIcon }> = [
+  { to: '/my-work', key: 'nav.my_work', icon: 'my-work' },
+  { to: '/team-activity', key: 'nav.team_activity', icon: 'team-activity' },
   { to: '/decisions', key: 'nav.decisions', icon: 'git-merge' },
   { to: '/review-queue', key: 'nav.review_queue', icon: 'list-checks' },
   { to: '/dependencies', key: 'nav.dependencies', icon: 'network' },
@@ -155,7 +158,7 @@ function PersonaChip() {
             (next) => {
               setMe(next);
               bump();
-              navigate('/catchup');
+              navigate('/my-work');
             },
             route,
           );

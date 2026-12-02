@@ -11,6 +11,8 @@ import { useApp, useErrorRouter } from '../app/context.tsx';
 import { useLoad, usePolledRun } from '../api/hooks.ts';
 import { Button } from '../components/Button.tsx';
 import { ChangeCard } from '../components/ChangeCard.tsx';
+import { ChangeWorkspace } from '../components/ChangeWorkspace.tsx';
+import { Icon } from '../components/Icon.tsx';
 import { useAnnounce } from '../components/LiveRegion.tsx';
 import { Notice } from '../components/Notice.tsx';
 import { StageStrip } from '../components/StageStrip.tsx';
@@ -40,7 +42,17 @@ function defaultSince(tasks: readonly Task[]): string {
   return starts[0] ?? new Date(Date.now() - DEFAULT_WINDOW_DAYS * DAY).toISOString();
 }
 
-export function CatchUp() {
+/**
+ * `picker="cards"` shows the tasks as selectable cards, and `autoStart={false}` waits for "Catch me up"
+ * instead of starting a run when a task without a saved view is picked (InSync "My work" layout).
+ */
+export interface CatchUpProps {
+  heading?: 'nav.catchup' | 'nav.my_work';
+  picker?: 'select' | 'cards';
+  autoStart?: boolean;
+}
+
+export function CatchUp({ heading = 'nav.catchup', picker: pickerKind = 'select', autoStart = true }: CatchUpProps = {}) {
   const { api, me } = useApp();
   const route = useErrorRouter();
   const announce = useAnnounce();
@@ -49,6 +61,7 @@ export function CatchUp() {
   const taskId = Number(params.get('task')) || null;
   const focusCard = params.get('card');
   const tasks = useLoad(() => api.call('tasks'), [api]);
+  const reloadTasks = tasks.reload;
   const picker = useRef<HTMLSelectElement>(null);
 
   const [display, setDisplay] = useState<Display | null>(null);
@@ -60,6 +73,14 @@ export function CatchUp() {
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [startError, setStartError] = useState(false);
   const [showUpdates, setShowUpdates] = useState(false);
+  /** A task is picked but has no saved view, and the screen waits for "Catch me up". */
+  const [idle, setIdle] = useState(false);
+  /** The InSync dashboard layout (My work): hero, task panel and the change workspace. */
+  const dashboard = pickerKind === 'cards';
+  const [selectedCard, setSelectedCard] = useState<string | null>(focusCard);
+  // The dashboard shows each change's Slack channel and source; reloaded after each run (a scan may add decisions).
+  const decisions = useLoad(dashboard ? () => api.call('decisions') : null, [api, dashboard, displayedRun]);
+  const reloadDecisions = decisions.reload;
   const previous = useRef<RunSnapshot | null>(null);
   const admission = useRef(0);
   const order = useRef<string[]>([]);
@@ -67,6 +88,7 @@ export function CatchUp() {
   const start = useCallback(
     (from?: string) => {
       if (!taskId) return;
+      setIdle(false);
       setStartError(false);
       setShowUpdates(false);
       setRunSince(from);
@@ -93,6 +115,8 @@ export function CatchUp() {
     setPollId(null);
     setDisplayedRun(null);
     setRunSince(undefined);
+    setIdle(false);
+    setSelectedCard(focusCard);
     setExpanded(new Set(focusCard ? [focusCard] : []));
     order.current = [];
     if (!taskId) return;
@@ -107,7 +131,8 @@ export function CatchUp() {
         } else if (view.runId) {
           setDisplayedRun(view.runId);
           setDisplay({ status: view.status, cards: view.cards, notices: view.notices, window: view.window, coverage: view.coverage, updatedAt: view.updatedAt, stages: [] });
-        } else start();
+        } else if (autoStart) start();
+        else setIdle(true);
       },
       (error: unknown) => live && !route(error) && setStartError(true),
     );
@@ -116,7 +141,7 @@ export function CatchUp() {
       admission.current++;
     };
     // focusCard only matters when the task changes.
-  }, [api, taskId, start, route]);
+  }, [api, taskId, start, route, autoStart]);
 
   const onSnapshot = useCallback(
     (snap: RunSnapshot) => {
@@ -128,6 +153,8 @@ export function CatchUp() {
       const newCards = snap.cards.filter((c) => !before?.cards.some((b) => b.cardId === c.cardId)).length;
       if (newCards > 0) announce(t('live.cards_arrived', { count: newCards }));
       if (snap.status !== 'running' && before?.status !== snap.status) {
+        reloadTasks(); // the task's "last caught up" date has moved
+        reloadDecisions(); // the run's discussion scan may have stored new decisions
         announce(t('live.run_done'));
         for (const notice of snap.notices) {
           if (notice.kind === 'partial') announce(notice.lines.map(text).join(' '));
@@ -138,13 +165,13 @@ export function CatchUp() {
       setRunSince(snap.window.kind === 'custom' ? snap.window.since : undefined);
       setDisplay({ status: snap.status, cards: snap.cards, notices: snap.notices, window: snap.window, coverage: snap.coverage, updatedAt: snap.finishedAt, stages: snap.stages });
     },
-    [announce],
+    [announce, reloadTasks, reloadDecisions],
   );
   const poll = usePolledRun(pollId, onSnapshot, pollRetry);
 
   useEffect(() => {
-    if (!taskId && tasks.data && tasks.data.tasks.length > 0) picker.current?.focus();
-  }, [taskId, tasks.data]);
+    if (pickerKind === 'select' && !taskId && tasks.data && tasks.data.tasks.length > 0) picker.current?.focus();
+  }, [pickerKind, taskId, tasks.data]);
 
   const taskList = tasks.data?.tasks ?? [];
   const task = taskList.find((x) => x.id === taskId) ?? null;
@@ -165,27 +192,156 @@ export function CatchUp() {
       return next;
     });
 
+  const freshness = display && !running && display.status !== 'failed' && display.updatedAt
+    ? [t('catchup.updated', { time: fmtTime(display.updatedAt) }), ...(display.coverage?.labels ?? []).map(text)].join(' · ')
+    : null;
+  const startFromPicker = () => start(since ? new Date(`${since}T00:00:00`).toISOString() : undefined);
+  const impactCards = displayed.map((id) => byId.get(id)).filter((c): c is ImpactCard => c?.kind === 'impact');
+  const limitedCards = displayed.map((id) => byId.get(id)).filter((c): c is Exclude<Card, ImpactCard> => c !== undefined && c.kind !== 'impact');
+
+  if (dashboard) {
+    return (
+      <div className="stack dashboard">
+        <section className="hero">
+          <span className="hero-kicker">
+            <Icon name="sparkles" size={15} />
+            {t('mywork.kicker')}
+          </span>
+          <h1 id={headingId}>
+            {t('mywork.hero_line1')}{' '}
+            <br />
+            <em>{t('mywork.hero_line2')}</em>
+          </h1>
+          <p>{t('mywork.hero_lead')}</p>
+        </section>
+
+        {tasks.data && taskList.length === 0 ? (
+          <div className="stack">
+            <p>{t('catchup.no_tasks', { persona: me?.persona?.displayName ?? '', repo: `${tasks.data.repo.owner}/${tasks.data.repo.name}` })}</p>
+            <span>
+              <Button onClick={() => setShowUpdates(true)}>{t('catchup.see_all_updates')}</Button>
+            </span>
+            {showUpdates ? <AllUpdates since={defaultSince(taskList)} /> : null}
+          </div>
+        ) : (
+          <section className="tasks-panel" aria-labelledby={`${headingId}-tasks`}>
+            <span className="panel-eyebrow">
+              <Icon name="my-work" size={15} />
+              {t('mywork.tasks_eyebrow')}
+            </span>
+            <h2 id={`${headingId}-tasks`}>{t('mywork.tasks_title')}</h2>
+            <p className="muted">{t('mywork.tasks_lead')}</p>
+            <div className="task-cards" role="group" aria-labelledby={`${headingId}-tasks`}>
+              {taskList.map((x) => (
+                <button key={x.id} type="button" className="task-card" aria-pressed={x.id === taskId} onClick={() => setParams({ task: String(x.id) })}>
+                  <span className="task-card__top">
+                    <span className="task-card__id">{t('mywork.task_source', { id: x.id })}</span>{' '}
+                    <span className="task-card__state">{x.id === taskId ? t('mywork.task_selected') : t('mywork.task_select')}</span>
+                  </span>{' '}
+                  <strong className="task-card__title">{x.title}</strong>{' '}
+                  {x.components.length > 0 ? <span className="task-card__desc">{t('mywork.task_components', { names: x.components.map((c) => c.name).join(', ') })}</span> : null}{' '}
+                  <span className="task-card__meta">{x.lastCatchupAt ? t('mywork.task_last', { date: fmtDate(x.lastCatchupAt) }) : t('mywork.task_new')}</span>
+                </button>
+              ))}
+            </div>
+            <div className="tasks-panel__footer">
+              <p className="muted small">{!task ? t('mywork.footer_pick') : freshness ?? t('mywork.footer_idle')}</p>
+              <span className="chips">
+                <label className="field small">
+                  {t('catchup.custom_range')}
+                  <input type="date" value={since} onChange={(e) => setSince(e.target.value)} />
+                </label>
+                <Button variant="primary" disabled={!task || running} busy={running} onClick={startFromPicker}>
+                  <Icon name="arrow-right" size={16} />
+                  {t('mywork.catch_me_up')}
+                </Button>
+              </span>
+            </div>
+          </section>
+        )}
+
+        {startError ? (
+          <Notice lines={[label('save.network')]} tone="plain">
+            <Button onClick={() => start(runSince)}>{t('action.retry')}</Button>
+          </Notice>
+        ) : null}
+        {lost ? (
+          <Notice lines={[label('catchup.interrupted')]} tone="plain">
+            <Button onClick={() => start(runSince)}>{t('action.retry')}</Button>
+          </Notice>
+        ) : null}
+        {poll.status === 'error' ? (
+          <Notice lines={[label('save.network')]} tone="plain">
+            <Button onClick={() => setPollRetry((value) => value + 1)}>{t('action.retry')}</Button>
+          </Notice>
+        ) : null}
+
+        {taskId && !lost && !idle && (running || (task && display === null && !startError && poll.status !== 'error')) ? (
+          <StageStrip stages={display?.stages.length ? display.stages : [{ name: 'resolving_task', label: label('stage.resolving_task'), status: 'running' }]} />
+        ) : null}
+
+        {display && !running && display.status === 'failed' ? (
+          <div className="stack">
+            <Notice lines={[label('catchup.failed')]} tone="plain">
+              <Button onClick={() => start(runSince)}>{t('action.retry')}</Button>
+            </Notice>
+            {display.window ? <AllUpdates since={display.window.since} /> : null}
+          </div>
+        ) : null}
+
+        {display && !running
+          ? display.notices.map((notice, i) =>
+              notice.kind === 'partial' ? (
+                <Notice key={i} kind="partial" lines={notice.lines}>
+                  <Button onClick={() => start(runSince)}>{t('action.refresh')}</Button>
+                </Notice>
+              ) : (
+                <Notice key={i} kind={notice.kind} lines={[notice.label]} />
+              ),
+            )
+          : null}
+
+        {display && !running && task ? <CaughtUp task={task} cards={cards} tasks={taskList} onNext={(id) => setParams({ task: String(id) })} /> : null}
+        {display && !running && display.status !== 'failed' && cards.length === 0 && task && display.window ? <Empty task={task} since={display.window.since} /> : null}
+
+        {taskId && !lost && display?.status !== 'failed' ? (
+          <div className="stack" aria-busy={running ? 'true' : undefined}>
+            {limitedCards.map((card) => (
+              <LimitedCard key={card.cardId} id={card.cardId} message={text(card.message)} since={display?.window?.since ?? defaultSince(taskList)} />
+            ))}
+            {task && impactCards.length > 0 ? (
+              <ChangeWorkspace taskTitle={task.title} cards={impactCards} selectedId={selectedCard} onSelect={setSelectedCard} onReplace={replace} runId={displayedRun} decisions={decisions.data?.decisions ?? []} />
+            ) : null}
+            {running && cards.length === 0 ? <div className="card-skeleton" aria-hidden="true" /> : null}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div className="stack">
       <div className="screen-head">
         <div className="screen-head__title">
-          <h1 id={headingId}>{t('nav.catchup')}</h1>
+          <h1 id={headingId}>{t(heading)}</h1>
           {display && !running && display.status !== 'failed' && display.updatedAt ? (
             <p className="freshness">{[t('catchup.updated', { time: fmtTime(display.updatedAt) }), ...(display.coverage?.labels ?? []).map(text)].join(' · ')}</p>
           ) : null}
         </div>
         <div className="toolbar">
-          <select ref={picker} aria-labelledby={headingId} value={taskId ?? ''} onChange={(e) => setParams(e.target.value ? { task: e.target.value } : {})} onKeyDown={(event) => {
-            if (taskId || event.key !== 'ArrowDown' || !taskList.length) return;
-            event.preventDefault();
-            setParams({ task: String(taskList[0]!.id) });
-          }}>
-            <option value="" disabled>{t('catchup.select_task')}</option>
-            {taskList.map((x) => (
-              <option key={x.id} value={x.id}>{`#${x.id} ${x.title}`}</option>
-            ))}
-          </select>
-          {task && !running && !partial ? (
+          {pickerKind === 'select' ? (
+            <select ref={picker} aria-labelledby={headingId} value={taskId ?? ''} onChange={(e) => setParams(e.target.value ? { task: e.target.value } : {})} onKeyDown={(event) => {
+              if (taskId || event.key !== 'ArrowDown' || !taskList.length) return;
+              event.preventDefault();
+              setParams({ task: String(taskList[0]!.id) });
+            }}>
+              <option value="" disabled>{t('catchup.select_task')}</option>
+              {taskList.map((x) => (
+                <option key={x.id} value={x.id}>{`#${x.id} ${x.title}`}</option>
+              ))}
+            </select>
+          ) : null}
+          {task && !running && !partial && !idle ? (
             <>
               <label className="field small">
                 {t('catchup.custom_range')}
@@ -228,7 +384,7 @@ export function CatchUp() {
         </Notice>
       ) : null}
 
-      {taskId && !lost && (running || (task && display === null && !startError && poll.status !== 'error')) ? (
+      {taskId && !lost && !idle && (running || (task && display === null && !startError && poll.status !== 'error')) ? (
         <StageStrip stages={display?.stages.length ? display.stages : [
           { name: 'resolving_task', label: label('stage.resolving_task'), status: 'running' },
         ]} />
@@ -329,6 +485,7 @@ export function AllUpdates({ since }: { since: string }) {
   const updates = useLoad(() => api.call('updates', { query: { since } }), [api, since]);
   if (updates.error) return <Notice lines={[label('save.network')]} tone="plain"><Button onClick={updates.reload}>{t('action.retry')}</Button></Notice>;
   if (!updates.data) return <div className="skeleton-line" aria-hidden="true" />;
+  if (updates.data.prs.length === 0 && updates.data.threads.length === 0 && !updates.data.problems?.length) return <p>{t('team.empty')}</p>;
   return (
     <>
     {updates.data.problems?.length ? <Notice kind="partial" lines={updates.data.problems.map(({ label: problem }) => problem)}><Button onClick={updates.reload}>{t('action.refresh')}</Button></Notice> : null}

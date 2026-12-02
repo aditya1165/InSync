@@ -19,13 +19,13 @@ describe('shell (D7, D9)', () => {
     const live = document.querySelector('[data-live-region]') as HTMLElement;
     expect(live.getAttribute('aria-live')).toBe('polite');
     // The Review queue badge arrives with the first queue response.
-    await waitFor(() => expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([t('nav.catchup'), t('nav.decisions'), `${t('nav.review_queue')} 11`, t('nav.dependencies')]));
+    await waitFor(() => expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([t('nav.my_work'), t('nav.team_activity'), t('nav.decisions'), `${t('nav.review_queue')} 11`, t('nav.dependencies')]));
   });
 
   it('shows the </> mark and the fixed Lucide nav icons (D7)', async () => {
     renderApp(fakeFor(), '/catchup');
     const nav = await screen.findByRole('navigation');
-    expect([...nav.querySelectorAll('a [data-icon]')].map((i) => i.getAttribute('data-icon'))).toEqual(['history', 'git-merge', 'list-checks', 'network']);
+    expect([...nav.querySelectorAll('a [data-icon]')].map((i) => i.getAttribute('data-icon'))).toEqual(['my-work', 'team-activity', 'git-merge', 'list-checks', 'network']);
     expect(document.querySelector('[data-brand-mark] [data-icon="code-xml"]')).not.toBeNull();
   });
 

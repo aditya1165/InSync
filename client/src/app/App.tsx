@@ -12,7 +12,9 @@ import { Decisions } from '../screens/Decisions.tsx';
 import { Dependencies } from '../screens/Dependencies.tsx';
 import { AccessCode, PersonaPicker } from '../screens/Enter.tsx';
 import { Facilitator } from '../screens/Facilitator.tsx';
+import { MyWork } from '../screens/MyWork.tsx';
 import { ReviewQueue } from '../screens/ReviewQueue.tsx';
+import { TeamActivity } from '../screens/TeamActivity.tsx';
 import type { AppContextValue } from './context.tsx';
 import { AppContext } from './context.tsx';
 import { Shell } from './Shell.tsx';
@@ -60,7 +62,7 @@ export function App({ api, pollMs = 400 }: { api: Api; pollMs?: number }) {
           setMe(next);
           setReset(false);
           bump();
-          navigate('/catchup');
+          navigate('/my-work');
         }}
       />
     );
@@ -71,11 +73,14 @@ export function App({ api, pollMs = 400 }: { api: Api; pollMs?: number }) {
     content = (
       <Shell>
         <Routes>
-          <Route path="/catchup" element={<CatchUp />} />
+          <Route path="/my-work" element={<MyWork />} />
+          <Route path="/team-activity" element={<TeamActivity />} />
           <Route path="/decisions" element={<Decisions />} />
           <Route path="/review-queue" element={<ReviewQueue />} />
           <Route path="/dependencies" element={<Dependencies />} />
-          <Route path="*" element={<Navigate to="/catchup" replace />} />
+          {/* The original CAAC catch-up (picker + auto-start); kept for its tests while the InSync layout settles. */}
+          <Route path="/catchup" element={<CatchUp />} />
+          <Route path="*" element={<Navigate to="/my-work" replace />} />
         </Routes>
       </Shell>
     );

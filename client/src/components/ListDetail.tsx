@@ -4,7 +4,8 @@
 import { useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 
-export function ListDetail({ list, detail, detailLabelId, onClose }: { list: ReactNode; detail: ReactNode | null; detailLabelId?: string; onClose: () => void }) {
+/** `stacked` puts the detail below the list at full width (Decisions & links), instead of beside it. */
+export function ListDetail({ list, detail, detailLabelId, onClose, variant = 'side' }: { list: ReactNode; detail: ReactNode | null; detailLabelId?: string; onClose: () => void; variant?: 'side' | 'stacked' }) {
   const root = useRef<HTMLDivElement>(null);
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== 'Escape' || !detail || event.defaultPrevented) return;
@@ -14,7 +15,7 @@ export function ListDetail({ list, detail, detailLabelId, onClose }: { list: Rea
     requestAnimationFrame(() => selected?.focus());
   };
   return (
-    <div ref={root} className={`list-detail${detail ? '' : ' list-detail--closed'}`} onKeyDown={onKeyDown}>
+    <div ref={root} className={`list-detail${detail ? '' : ' list-detail--closed'}${variant === 'stacked' ? ' list-detail--stacked' : ''}`} onKeyDown={onKeyDown}>
       <section className="list-detail__list">{list}</section>
       {detail ? (
         <aside className="list-detail__detail" aria-labelledby={detailLabelId}>
